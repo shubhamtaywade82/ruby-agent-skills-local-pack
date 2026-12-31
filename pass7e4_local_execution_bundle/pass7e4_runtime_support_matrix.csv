@@ -1,0 +1,7 @@
+runtime,role,requirement,platform_scope,status,notes
+MRI Ruby 4.0.10,minimum supported baseline,required,Linux x86_64 / WSL2 Ubuntu,BLOCKED,Exact runtime unavailable in this sandbox; user-local run required
+MRI Ruby 4.1.0,current stable primary target,required,Linux x86_64 / WSL2 Ubuntu,BLOCKED,Exact runtime unavailable in this sandbox; user-local run required
+MRI Ruby 3.4.13,legacy compatibility observation,optional non-blocking,Linux x86_64 / WSL2 Ubuntu,NOT_RUN,Excluded from initial certification gate
+JRuby,alternative implementation,excluded,None in first certification cycle,OUT_OF_SCOPE,Reopen only with concrete product requirement
+TruffleRuby,alternative implementation,excluded,None in first certification cycle,OUT_OF_SCOPE,Reopen only with concrete product requirement
+MRI Ruby 3.3.8,historical local test environment,not supported,Debian 13 x86_64 sandbox,BASELINE_PASS_ONLY,Historical evidence; affected by 2026 security advisory; not a security baseline

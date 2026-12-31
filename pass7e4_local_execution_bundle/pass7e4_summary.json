@@ -1,0 +1,22 @@
+{
+  "pass": "7E4",
+  "section": 168,
+  "status": "local G3 execution handoff prepared; no target runtime tests executed here",
+  "runtime_tests_executed_in_this_pass": false,
+  "target_runtimes": {
+    "MRI Ruby 4.0.10": "BLOCKED until user-local execution",
+    "MRI Ruby 4.1.0": "BLOCKED until user-local execution"
+  },
+  "suite_count": 6,
+  "historical_runs_per_runtime": 185,
+  "historical_assertions_per_runtime": 410,
+  "local_execution_todos": 8,
+  "static_checks": "12/12",
+  "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "OPEN",
+    "G4": "NOT_STARTED"
+  },
+  "next_pass": "8A \u2014 Atomic Ruby skill package architecture"
+}

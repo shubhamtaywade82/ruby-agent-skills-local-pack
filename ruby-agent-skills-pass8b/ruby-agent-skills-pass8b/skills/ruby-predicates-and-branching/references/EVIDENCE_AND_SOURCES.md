@@ -1,0 +1,23 @@
+# Evidence and Sources
+
+## Canonical IDs
+`RUBY-CORE-004`, `RUBY-CORE-009`
+
+## Evidence classes
+- `SOURCE_CONFIRMED`: statement located in the identified source.
+- `OFFICIAL_DOC_CONFIRMED`: supported by official documentation for the stated version.
+- `CROSS_SOURCE_SYNTHESIS`: combined interpretation of multiple sources.
+- `ENGINEERING_RECOMMENDATION`: recommendation, not a direct source quotation.
+- `RUNTIME_CONFIRMED`: only after reproducible execution naming implementation and version.
+- `NOT_RUN` / `BLOCKED`: execution not performed or unavailable.
+
+## Source boundary
+Use the canonical evidence register and cumulative Ruby engineering master for detailed provenance. Historical examples are not automatically current. Missing source artifacts accepted as known limitations remain unavailable; do not reconstruct their content.
+
+## Runtime boundary
+Approved target policy: MRI Ruby `>= 4.0.10, < 4.2`. G3 certification is pending local execution. Ruby 3.3.8 observations do not establish compatibility with Ruby 4.x.
+
+## Official documentation
+- https://docs.ruby-lang.org/en/4.0/
+- https://www.ruby-lang.org/en/downloads/branches/
+- https://agentskills.io/specification

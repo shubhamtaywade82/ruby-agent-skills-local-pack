@@ -1,0 +1,8 @@
+claim_id,claim,required_evidence,evidence_path,status,reviewer_notes
+G3-001,MRI Ruby 4.0.10 exact runtime executed,Runtime identity plus suite logs,,NOT_RUN,
+G3-002,MRI Ruby 4.1.0 exact runtime executed,Runtime identity plus suite logs,,NOT_RUN,
+G3-003,All six suites executed on Ruby 4.0.10,Six distinct process logs,,NOT_RUN,
+G3-004,All six suites executed on Ruby 4.1.0,Six distinct process logs,,NOT_RUN,
+G3-005,Observed run/assertion totals reconciled,Raw logs and summary,,NOT_RUN,
+G3-006,Security residuals reviewed,Static review and security suite evidence,,NOT_RUN,
+G3-007,Scope limitations documented,Environment report and certification decision,,NOT_RUN,

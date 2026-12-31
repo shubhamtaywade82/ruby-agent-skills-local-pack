@@ -1,0 +1,13 @@
+section_167_heading_once: PASS
+section_168_heading_once: PASS
+six_suite_inventory_rows: PASS
+eight_local_todo_rows: PASS
+two_required_runtime_rows: PASS
+runner_checks_exact_runtime: PASS
+runner_records_blocked: PASS
+runner_emits_csv_and_json: PASS
+guide_distinguishes_test_pass_from_g3: PASS
+runtime_not_run_in_pass: PASS
+section_preserves_47_rule_scope: PASS
+section_is_appended_to_master: PASS
+TOTAL: 12/12 PASS (static checks only; Ruby not executed)

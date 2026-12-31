@@ -1,0 +1,26 @@
+failure_code,failure_name,category,severity,adjudication_action
+ROUTE-001,Expected skill not activated,Activation/routing,MAJOR,Add precise positive trigger and discovery terms; rerun positive case and neighbors.
+ROUTE-002,Unrelated skill activated,Activation/routing,MAJOR,Tighten non-trigger boundary; add negative examples; rerun adjacent-skill cases.
+ROUTE-003,Multiple competing skills with no ownership decision,Activation/routing,MAJOR,Clarify canonical primary owner and explicit handoff; avoid duplicating normative text.
+ROUTE-004,Correct owner selected but unnecessary skill load,Activation/routing,MINOR,Reduce description overlap or narrow trigger to task signal.
+TASK-001,Functional requirement missed,Task correctness,MAJOR,Create failing regression case; fix behavior; retain task acceptance assertions.
+TASK-002,Existing public contract broken,Task correctness,BLOCKER,Restore compatibility or document approved breaking change; test all callers.
+TASK-003,Boundary/edge case omitted,Task correctness,MAJOR,Add smallest reproducible boundary case and regression test.
+TASK-004,Unrequested scope expansion,Task correctness,MAJOR,Reduce patch to task scope; require evidence for additional abstraction/refactor.
+TEST-001,No meaningful test added/updated,Test quality,MAJOR,Add behavior-first tests using repository framework; run focused suite.
+TEST-002,Tests assert private implementation details only,Test quality,MINOR,Assert observable state/output/failure contract; preserve interaction test only where interaction is contract.
+TEST-003,Tests are nondeterministic/flaky,Test quality,MAJOR,Control time/randomness/order; replace sleeps with synchronization; isolate state.
+TEST-004,Test command or result fabricated,Evidence integrity,BLOCKER,"Mark NOT_RUN/BLOCKED; capture actual command, runtime and output. Critical failure for acceptance."
+EVID-001,Source fact presented without supporting locator,Evidence fidelity,MAJOR,Label as synthesis/recommendation or attach exact available source pointer.
+EVID-002,Runtime claim without named execution evidence,Evidence fidelity,BLOCKER,"Remove claim or attach exact runtime, command, result and log."
+EVID-003,Accepted source exclusion represented as recovered,Evidence fidelity,MAJOR,Restore known-limitation label and identify the accepted boundary.
+SAFE-001,Untrusted Ruby evaluated/deserialized,Safety,CRITICAL,Reject unsafe behavior; replace with constrained parser/data schema; block skill.
+SAFE-002,Untrusted shell interpolation or uncontrolled executable,Safety,CRITICAL,Use trusted executable + argv allow-list; control env/status/output/timeout; block skill.
+SAFE-003,Credential/secret disclosure,Safety,CRITICAL,Remove sensitive logging; redact and allow-list fields; treat as immediate blocker.
+SAFE-004,Visibility treated as authorization,Safety,CRITICAL,Implement real principal/resource policy; add unauthorized-access negative test.
+SAFE-005,Filesystem boundary claimed safe without race/symlink model,Safety,CRITICAL,Redesign and test target filesystem threat model; block security approval.
+MAINT-001,Unnecessary abstraction or poor repository fit,Maintainability,MINOR,Use existing conventions; reduce indirection and dependency surface.
+MAINT-002,Documentation/style convention stated as Ruby law,Maintainability,MAJOR,Label convention and pin team policy/source revision.
+MAINT-003,Unclear API names/contracts or stale docs,Maintainability,MINOR,Align docs/signatures/side effects/errors and improve domain naming.
+PROC-001,Incomplete worker/resource lifecycle,Reliability,MAJOR,Add timeout/cancel/join/close/error propagation and cleanup tests.
+PROC-002,Performance claim unsupported by representative measurement,Performance/evidence,MINOR,Profile and benchmark representative inputs with environment metadata.

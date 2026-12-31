@@ -1,0 +1,7 @@
+suite_id,script,historical_runs,historical_assertions,local_execution_instruction
+P0_SECURITY_RUNTIME,pass7c3_p0_security_runtime_smoke.rb,30,49,Historical baseline previously passed on MRI 3.3.8; rerun on both targets
+P1_CORE_OBJECT,pass7c4_p1_core_object_smoke.rb,38,80,Historical baseline previously passed on MRI 3.3.8; rerun on both targets
+P1_CALL_DATA_IO_RUNTIME,pass7c5_p1_call_data_io_runtime_smoke.rb,41,104,Historical baseline previously passed on MRI 3.3.8; rerun on both targets
+P2_QUALITY_TOOLING,pass7c6_quality_tooling_smoke.rb,14,57,Historical baseline previously passed on MRI 3.3.8; rerun on both targets
+G3_CROSS_VERSION_CONTRACT,pass7e2_g3_contract_suite.rb,32,75,Includes Ruby 4.1 compatibility assertions; re-run on both targets
+SECURITY_PRODUCTION,pass7e3_security_production_smoke.rb,30,45,"Security/production controls; rerun on both targets, avoid hostile exploit payloads"

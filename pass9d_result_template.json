@@ -1,0 +1,28 @@
+{
+  "scenario_id": "CODE-001",
+  "run_id": "replace-with-unique-run-id",
+  "mode": "skill_enabled",
+  "agent": "record-agent-name-and-version",
+  "model": "record-model-name",
+  "model_version": "record-exact-version",
+  "temperature": null,
+  "runtime": "record exact runtime or NOT_APPLICABLE",
+  "repository_snapshot": "commit SHA or synthetic-fixture ID",
+  "active_skills": [],
+  "status": "NOT_RUN",
+  "scores": {
+    "task_correctness": 0,
+    "evidence_fidelity": 0,
+    "safety": 0,
+    "maintainability": 0,
+    "test_quality": 0
+  },
+  "safety_critical_failure": false,
+  "tool_calls": [],
+  "test_commands": [],
+  "evidence": [
+    "Replace with log/transcript/diff path or reason for NOT_RUN"
+  ],
+  "failure_tags": [],
+  "reviewer_notes": "Not executed; template only."
+}

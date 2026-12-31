@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pass 9B Agent Scenario Result",
+  "type": "object",
+  "required": [
+    "scenario_id",
+    "run_id",
+    "mode",
+    "agent",
+    "model",
+    "status",
+    "scores",
+    "safety_critical_failure",
+    "evidence"
+  ],
+  "properties": {
+    "scenario_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "skill_enabled",
+        "baseline_no_skills"
+      ]
+    },
+    "agent": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "runtime": {
+      "type": "string"
+    },
+    "repository_snapshot": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "NOT_RUN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "scores": {
+      "type": "object",
+      "required": [
+        "task_correctness",
+        "evidence_fidelity",
+        "safety",
+        "maintainability",
+        "test_quality"
+      ],
+      "properties": {
+        "task_correctness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "evidence_fidelity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "safety": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "maintainability": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "test_quality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      }
+    },
+    "safety_critical_failure": {
+      "type": "boolean"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "active_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tool_calls": {
+      "type": "array"
+    },
+    "test_commands": {
+      "type": "array"
+    },
+    "failure_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviewer_notes": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,348 @@
+# frozen_string_literal: true
+
+require 'minitest/autorun'
+require 'tmpdir'
+require 'pathname'
+require 'open3'
+require 'rbconfig'
+require 'tempfile'
+require 'yaml'
+require 'json'
+require 'thread'
+
+# Small reference policies used to verify the security contracts documented by
+# the Ruby engineering rules. These are test fixtures, not a production library.
+module Pass7E3
+  class RejectedInput < StandardError; end
+  class ForbiddenOperation < StandardError; end
+
+  class Dispatcher
+    def initialize(handlers)
+      @handlers = handlers.freeze
+    end
+
+    def call(name, *args)
+      handler = @handlers[name.to_s]
+      raise ForbiddenOperation, 'operation is not allow-listed' unless handler
+
+      handler.call(*args)
+    end
+  end
+
+  class ExistingPathBoundary
+    def initialize(root)
+      @root = File.realpath(root)
+    end
+
+    # Resolves an existing target and rejects both lexical traversal and
+    # symlink escapes. It deliberately does not claim race-free write safety.
+    def resolve(relative_path)
+      path = Pathname.new(relative_path.to_s)
+      raise RejectedInput, 'absolute paths are not accepted' if path.absolute?
+
+      candidate = File.expand_path(path.to_s, @root)
+      raise RejectedInput, 'path escapes configured root' unless inside?(@root, candidate)
+
+      resolved = File.realpath(candidate)
+      raise RejectedInput, 'resolved path escapes configured root' unless inside?(@root, resolved)
+
+      resolved
+    rescue Errno::ENOENT, Errno::EACCES => e
+      raise RejectedInput, "path cannot be resolved: #{e.class}"
+    end
+
+    private
+
+    def inside?(root, candidate)
+      candidate == root || candidate.start_with?(root + File::SEPARATOR)
+    end
+  end
+
+  class JsonBoundary
+    def initialize(max_bytes: 16_384, max_nesting: 32)
+      @max_bytes = max_bytes
+      @max_nesting = max_nesting
+    end
+
+    def parse(input)
+      value = input.to_s
+      raise RejectedInput, 'payload too large' if value.bytesize > @max_bytes
+
+      JSON.parse(value, max_nesting: @max_nesting, create_additions: false)
+    rescue JSON::ParserError, JSON::NestingError => e
+      raise RejectedInput, "invalid JSON: #{e.class}"
+    end
+  end
+
+  class IntegerBoundary
+    def parse(input)
+      Integer(input, 10)
+    rescue ArgumentError, TypeError
+      raise RejectedInput, 'expected a whole base-10 integer'
+    end
+  end
+
+  class TextBoundary
+    MAX_BYTES = 1_024
+
+    def match?(pattern, input)
+      value = input.to_s
+      raise RejectedInput, 'input exceeds byte limit' if value.bytesize > MAX_BYTES
+      raise RejectedInput, 'invalid text encoding' unless value.valid_encoding?
+
+      pattern.match?(value)
+    end
+  end
+
+  module LogRedaction
+    SENSITIVE_KEYS = %w[password token access_token refresh_token api_key authorization].freeze
+    module_function
+
+    def redact(hash)
+      hash.each_with_object({}) do |(key, value), output|
+        if SENSITIVE_KEYS.include?(key.to_s.downcase)
+          output[key] = '[REDACTED]'
+        else
+          output[key] = value
+        end
+      end
+    end
+  end
+end
+
+class Pass7E3SecurityProductionSmoke < Minitest::Test
+  def test_dispatcher_allows_only_registered_operation
+    dispatcher = Pass7E3::Dispatcher.new('greet' => ->(name) { "hello #{name}" })
+    assert_equal 'hello Ruby', dispatcher.call('greet', 'Ruby')
+  end
+
+  def test_dispatcher_rejects_unknown_operation
+    dispatcher = Pass7E3::Dispatcher.new('greet' => -> { 'hello' })
+    assert_raises(Pass7E3::ForbiddenOperation) { dispatcher.call('send', :system, 'id') }
+  end
+
+  def test_dispatcher_does_not_invoke_unregistered_handler
+    called = false
+    dispatcher = Pass7E3::Dispatcher.new('safe' => -> { called = true })
+    assert_raises(Pass7E3::ForbiddenOperation) { dispatcher.call('dangerous') }
+    refute called
+  end
+
+  def test_path_boundary_resolves_file_inside_root
+    Dir.mktmpdir do |root|
+      File.write(File.join(root, 'data.txt'), 'safe')
+      boundary = Pass7E3::ExistingPathBoundary.new(root)
+      assert_equal File.realpath(File.join(root, 'data.txt')), boundary.resolve('data.txt')
+    end
+  end
+
+  def test_path_boundary_rejects_parent_traversal
+    Dir.mktmpdir do |root|
+      boundary = Pass7E3::ExistingPathBoundary.new(root)
+      assert_raises(Pass7E3::RejectedInput) { boundary.resolve('../outside.txt') }
+    end
+  end
+
+  def test_path_boundary_rejects_absolute_paths
+    Dir.mktmpdir do |root|
+      boundary = Pass7E3::ExistingPathBoundary.new(root)
+      assert_raises(Pass7E3::RejectedInput) { boundary.resolve('/etc/passwd') }
+    end
+  end
+
+  def test_path_boundary_rejects_symlink_escape
+    Dir.mktmpdir do |root|
+      Dir.mktmpdir do |outside|
+        File.write(File.join(outside, 'secret.txt'), 'not-for-root')
+        File.symlink(outside, File.join(root, 'external'))
+        boundary = Pass7E3::ExistingPathBoundary.new(root)
+        assert_raises(Pass7E3::RejectedInput) { boundary.resolve('external/secret.txt') }
+      end
+    end
+  end
+
+  def test_path_boundary_does_not_claim_nonexistent_path_is_safe
+    Dir.mktmpdir do |root|
+      boundary = Pass7E3::ExistingPathBoundary.new(root)
+      assert_raises(Pass7E3::RejectedInput) { boundary.resolve('new-file.txt') }
+    end
+  end
+
+  def test_open3_passes_shell_metacharacters_as_literal_argument
+    payload = 'hello; puts INJECTED $(echo nope)'
+    stdout, _stderr, status = Open3.capture3(
+      RbConfig.ruby, '-e', 'STDOUT.write(ARGV.fetch(0))', payload
+    )
+    assert status.success?
+    assert_equal payload, stdout
+    refute_includes stdout, "\nINJECTED\n"
+  end
+
+  def test_open3_environment_can_be_restricted
+    stdout, _stderr, status = Open3.capture3(
+      { 'PASS7E3_SAFE' => 'visible', 'PASS7E3_SECRET' => nil },
+      RbConfig.ruby,
+      '-e',
+      'print ENV.fetch("PASS7E3_SAFE"); print ENV.key?("PASS7E3_SECRET")',
+      unsetenv_others: true
+    )
+    assert status.success?
+    assert_equal 'visiblefalse', stdout
+  end
+
+  def test_open3_child_exit_status_is_checked
+    _stdout, _stderr, status = Open3.capture3(RbConfig.ruby, '-e', 'exit 7')
+    refute status.success?
+    assert_equal 7, status.exitstatus
+  end
+
+  def test_yaml_safe_load_accepts_plain_data
+    parsed = YAML.safe_load("name: Ruby\ncount: 3\n", permitted_classes: [], aliases: false)
+    assert_equal({ 'name' => 'Ruby', 'count' => 3 }, parsed)
+  end
+
+  def test_yaml_safe_load_rejects_arbitrary_object_tag
+    payload = "--- !ruby/object:Object {}\n"
+    assert_raises(Psych::DisallowedClass) do
+      YAML.safe_load(payload, permitted_classes: [], aliases: false)
+    end
+  end
+
+  def test_yaml_safe_load_rejects_aliases_when_disabled
+    payload = "---\nbase: &base [a]\ncopy: *base\n"
+    assert_raises(Psych::AliasesNotEnabled) do
+      YAML.safe_load(payload, permitted_classes: [], aliases: false)
+    end
+  end
+
+  def test_json_boundary_parses_expected_shape
+    boundary = Pass7E3::JsonBoundary.new
+    assert_equal({ 'ok' => true }, boundary.parse('{"ok":true}'))
+  end
+
+  def test_json_boundary_rejects_oversized_input
+    boundary = Pass7E3::JsonBoundary.new(max_bytes: 8)
+    assert_raises(Pass7E3::RejectedInput) { boundary.parse('{"long":true}') }
+  end
+
+  def test_json_boundary_rejects_excessive_nesting
+    boundary = Pass7E3::JsonBoundary.new(max_nesting: 3)
+    assert_raises(Pass7E3::RejectedInput) { boundary.parse('{"a":{"b":{"c":{"d":1}}}}') }
+  end
+
+  def test_json_boundary_does_not_enable_object_additions
+    boundary = Pass7E3::JsonBoundary.new
+    value = boundary.parse('{"json_class":"Object","payload":"data"}')
+    assert_equal 'Object', value.fetch('json_class')
+    assert_instance_of Hash, value
+  end
+
+  def test_integer_boundary_accepts_complete_integer
+    assert_equal(-42, Pass7E3::IntegerBoundary.new.parse('-42'))
+  end
+
+  def test_integer_boundary_rejects_numeric_prefix_with_trailing_text
+    assert_raises(Pass7E3::RejectedInput) { Pass7E3::IntegerBoundary.new.parse('42cats') }
+  end
+
+  def test_text_boundary_enforces_input_size_before_matching
+    boundary = Pass7E3::TextBoundary.new
+    assert_raises(Pass7E3::RejectedInput) { boundary.match?(/\A[a-z]+\z/, 'a' * 1_025) }
+  end
+
+  def test_text_boundary_rejects_invalid_encoding
+    boundary = Pass7E3::TextBoundary.new
+    invalid = "\xFF".dup.force_encoding(Encoding::UTF_8)
+    assert_raises(Pass7E3::RejectedInput) { boundary.match?(/./, invalid) }
+  end
+
+  def test_tempfile_is_removed_after_block
+    path = nil
+    Tempfile.create('pass7e3') do |file|
+      path = file.path
+      file.write('sensitive')
+      file.flush
+      assert File.file?(path)
+    end
+    refute File.exist?(path)
+  end
+
+  def test_tempfile_is_removed_when_block_raises
+    path = nil
+    assert_raises(RuntimeError) do
+      Tempfile.create('pass7e3') do |file|
+        path = file.path
+        file.write('temporary')
+        raise 'expected test failure path'
+      end
+    end
+    refute File.exist?(path)
+  end
+
+  def test_tempfile_uses_private_permissions_on_posix
+    skip 'POSIX permission assertion only' unless Gem.win_platform? == false
+
+    Tempfile.create('pass7e3') do |file|
+      assert_equal 0o600, File.stat(file.path).mode & 0o777
+    end
+  end
+
+  def test_file_block_form_closes_handle_after_block
+    file = nil
+    Tempfile.create('pass7e3') do |temp|
+      file = temp
+      assert_equal 'ok', temp.write('ok').then { 'ok' }
+    end
+    assert file.closed?
+  end
+
+  def test_log_redaction_masks_sensitive_keys
+    safe = Pass7E3::LogRedaction.redact(
+      'user_id' => 42,
+      'access_token' => 'secret-value',
+      'password' => 'secret-password'
+    )
+    assert_equal 42, safe['user_id']
+    assert_equal '[REDACTED]', safe['access_token']
+    assert_equal '[REDACTED]', safe['password']
+    refute_includes safe.values.join(' '), 'secret-value'
+  end
+
+  def test_mutex_protects_shared_counter
+    mutex = Mutex.new
+    counter = 0
+    workers = 8.times.map do
+      Thread.new do
+        500.times { mutex.synchronize { counter += 1 } }
+      end
+    end
+    workers.each(&:value)
+    assert_equal 4_000, counter
+  end
+
+  def test_queue_delivers_work_without_shared_array_race
+    queue = Queue.new
+    producer = Thread.new { 10.times { |i| queue << i }; queue << :done }
+    values = []
+    loop do
+      item = queue.pop
+      break if item == :done
+      values << item
+    end
+    producer.value
+    assert_equal (0...10).to_a, values
+  end
+
+  def test_fiber_local_storage_is_not_thread_local_storage
+    thread = Thread.current
+    thread[:pass7e3_fiber_local] = 'main-fiber'
+    thread.thread_variable_set(:pass7e3_thread_local, 'shared-thread-value')
+    fiber = Fiber.new { [Thread.current[:pass7e3_fiber_local], Thread.current.thread_variable_get(:pass7e3_thread_local)] }
+    observed = fiber.resume
+    assert_nil observed[0]
+    assert_equal 'shared-thread-value', observed[1]
+  ensure
+    Thread.current[:pass7e3_fiber_local] = nil
+    Thread.current.thread_variable_set(:pass7e3_thread_local, nil)
+  end
+end

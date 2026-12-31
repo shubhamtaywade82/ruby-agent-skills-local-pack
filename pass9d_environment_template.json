@@ -1,0 +1,38 @@
+{
+  "agent": {
+    "name": "",
+    "version": ""
+  },
+  "model": {
+    "name": "",
+    "version": "",
+    "sampling": {}
+  },
+  "skill_package": {
+    "sha256": "",
+    "discovery_path": "",
+    "enabled": true
+  },
+  "baseline": {
+    "same_agent_model_tools": true,
+    "skills_disabled": true
+  },
+  "tools": {
+    "allowed": [],
+    "disallowed": []
+  },
+  "runtime": {
+    "ruby": "",
+    "os": "",
+    "architecture": ""
+  },
+  "repository": {
+    "snapshot_id": "",
+    "synthetic_fixture": true
+  },
+  "limits": {
+    "time_budget_seconds": 0,
+    "token_budget": 0
+  },
+  "notes": "Fill before execution. Never include credentials or secrets."
+}

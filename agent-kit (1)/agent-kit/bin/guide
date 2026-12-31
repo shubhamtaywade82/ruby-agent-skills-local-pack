@@ -1,0 +1,77 @@
+#!/usr/bin/env ruby
+# Prints one section of a guide in docs/guides, so that nobody has to read a whole file.
+#
+#   bin/guide                    list the guides
+#   bin/guide handbook           list the sections of one guide
+#   bin/guide handbook 17.2      print section 17.2
+#   bin/guide --check            fail if AGENTS.md points to a section that does not exist
+
+GUIDES_DIR = File.expand_path("../docs/guides", __dir__)
+AGENTS_FILE = File.expand_path("../AGENTS.md", __dir__)
+
+Section = Data.define(:number, :title, :level, :line)
+
+class Guide
+  PREFIX = "ruby-rails-"
+
+  def self.all = Dir[File.join(GUIDES_DIR, "#{PREFIX}*.md")].sort.map { |path| new(path) }
+
+  def self.find(name)
+    all.find { |guide| guide.name == name } || abort("No guide #{name.inspect}. Guides: #{all.map(&:name).join(", ")}")
+  end
+
+  attr_reader :name
+
+  def initialize(path)
+    @name = File.basename(path, ".md").delete_prefix(PREFIX)
+    @lines = File.readlines(path, encoding: "UTF-8")
+  end
+
+  def sections
+    @sections ||= headings.filter_map do |level, text, line|
+      match = text.match(/\A(\d+(?:\.\d+)?|[A-Z](?:\.\d+)?)\.? (.+)/)
+      Section.new(number: match[1], title: match[2], level:, line:) if match
+    end
+  end
+
+  def section?(number) = sections.any? { |section| section.number == number }
+
+  # The section and everything under it, up to the next heading of the same or a higher level.
+  def text(number)
+    section = sections.find { |candidate| candidate.number == number }
+    abort("#{name} has no section #{number}. Run: bin/guide #{name}") unless section
+
+    following = headings.find { |level, _, line| line > section.line && level <= section.level }
+    last_line = following ? following.last - 1 : @lines.size - 1
+    @lines[section.line..last_line].join
+  end
+
+  private
+
+  # [level, text, line index] for each heading. A # inside a code block is not a heading.
+  def headings
+    @headings ||= begin
+      in_code = false
+      @lines.each_with_index.filter_map do |line, index|
+        in_code = !in_code if line.start_with?("```")
+        match = line.match(/\A(\#{1,4}) (.+)/)
+        [match[1].size, match[2].strip, index] if match && !in_code
+      end
+    end
+  end
+end
+
+def check_references
+  references = File.read(AGENTS_FILE, encoding: "UTF-8").scan(/`(handbook|architecture|design-patterns|postgresql|production) ([\dA-Z][\d.]*)`/)
+  broken = references.reject { |name, number| Guide.find(name).section?(number) }
+  abort("AGENTS.md points to missing sections: #{broken.map { |pair| pair.join(" ") }.join(", ")}") if broken.any?
+  abort("AGENTS.md points to no guide section") if references.empty?
+  puts "#{references.size} guide references are valid"
+end
+
+case ARGV
+in ["--check"] then check_references
+in [] then Guide.all.each { |guide| puts "#{guide.name} (#{guide.sections.size} sections)" }
+in [name] then Guide.find(name).sections.each { |section| puts "#{"  " * (section.level - 2)}#{section.number} #{section.title}" }
+in [name, number] then puts Guide.find(name).text(number)
+end

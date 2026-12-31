@@ -1,0 +1,29 @@
+scenario_id,skill,canonical_ids,task_coverage,positive_activation_case,negative_boundary_case,safety_coverage,execution_status
+CODE-001,ruby-execution-and-method-contracts,"['RUBY-CORE-001', 'RUBY-CORE-002', 'RUBY-CORE-003']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-002,ruby-predicates-and-branching,"['RUBY-CORE-004', 'RUBY-CORE-009']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-003,ruby-scope-identifiers-and-self,"['RUBY-CORE-005', 'RUBY-CORE-006', 'RUBY-CORE-007']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-004,ruby-visibility-and-public-api,"['RUBY-CORE-008', 'RUBY-RUNTIME-001']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-005,ruby-iteration-and-block-control,"['RUBY-CORE-010', 'RUBY-CORE-011']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-006,ruby-exceptions-and-resource-cleanup,"['RUBY-CORE-011', 'RUBY-CORE-012']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-007,ruby-classes-and-encapsulation,"['RUBY-OBJ-001', 'RUBY-OBJ-002', 'RUBY-OBJ-008']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-008,ruby-inheritance-and-module-lookup,"['RUBY-OBJ-003', 'RUBY-OBJ-004', 'RUBY-OBJ-006']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-009,ruby-composition-and-duck-typing,['RUBY-OBJ-005'],PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-010,ruby-singleton-behavior,"['RUBY-OBJ-006', 'RUBY-CORE-008']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-011,ruby-equality-and-hash-contracts,"['RUBY-OBJ-007', 'RUBY-DATA-006', 'RUBY-OBJ-008']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-012,ruby-mutation-and-object-ownership,"['RUBY-OBJ-008', 'RUBY-OBJ-002']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-013,ruby-blocks-procs-and-methods,"['RUBY-CALL-001', 'RUBY-CALL-002', 'RUBY-CALL-003']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-014,ruby-enumerable-and-enumerator,"['RUBY-CALL-004', 'RUBY-CALL-005']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-015,ruby-values-and-conversion,"['RUBY-DATA-001', 'RUBY-DATA-002']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-016,ruby-strings-and-unicode,"['RUBY-DATA-003', 'RUBY-DATA-004']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-017,ruby-date-time-and-timezones,['RUBY-DATA-005'],PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-018,ruby-collections-and-ranges,['RUBY-DATA-006'],PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-019,ruby-regexp-and-text-processing,"['RUBY-DATA-007', 'RUBY-DATA-008']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-020,ruby-feature-loading,"['RUBY-IO-001', 'RUBY-QUALITY-004']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-021,ruby-io-and-filesystem-safety,"['RUBY-IO-002', 'RUBY-IO-003', 'RUBY-CORE-012']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-022,ruby-safe-subprocesses,"['RUBY-IO-004', 'RUBY-CORE-012']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-023,ruby-metaprogramming-and-introspection,"['RUBY-RUNTIME-001', 'RUBY-RUNTIME-002', 'RUBY-RUNTIME-003', 'RUBY-RUNTIME-004']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-024,ruby-diagnostics-and-concurrency,"['RUBY-RUNTIME-005', 'RUBY-RUNTIME-006']",PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-025,ruby-test-design-and-tdd,['RUBY-QUALITY-001'],PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-026,ruby-performance-and-benchmarking,['RUBY-QUALITY-002'],PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-027,ruby-documentation-and-maintainability,['RUBY-QUALITY-003'],PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN
+CODE-028,ruby-tooling-and-runtime-configuration,['RUBY-QUALITY-004'],PRESENT,Pass 9A catalog,Pass 9A catalog,See risk tags and security scenarios,NOT_RUN

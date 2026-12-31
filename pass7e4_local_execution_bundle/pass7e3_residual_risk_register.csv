@@ -1,0 +1,12 @@
+risk_id,priority,risk,evidence_now,required_action,status
+SEC-01,P0,MRI Ruby 3.3.8 local interpreter is affected by 2026-11-18 Regexp/String advisory,Known affected runtime; advisory includes RCE-capable PoCs for some cases,Do not use as production/security baseline; do not run exploit PoCs; execute approved suite on 4.0.10/4.1.0,OPEN_G3
+SEC-02,P1,Filesystem preflight checks can be TOCTOU-prone,Existing target/symlink behavior tested only,Use OS/filesystem-appropriate race-resistant operations; test actual deployment mount and permissions,OPEN
+SEC-03,P1,Subprocess wrapper lacks timeout/process-group cancellation evidence,argv/env/exit status tested,"Add bounded runtime/output, kill/reap process group, fixed executable allow-list and controlled cwd/env",OPEN
+SEC-04,P1,Application-level authorization is not in the language suite,Allow-list fixture tested,"Test authenticated principal, resource ownership, action policy and denial paths in consuming app",OPEN
+SEC-05,P1,Production logs/APM may leak secrets,Key-based fixture redaction tested,"Review actual structured logger, exception serializer, tracing and HTTP logging integration",OPEN
+SEC-06,P1,Untrusted serialization and parser resource use,YAML safe_load and JSON size/nesting limits tested on 3.3.8,"Test schema validation, parser limits and target-version behavior",OPEN_G3
+SEC-07,P1,Attacker-controlled regular expressions can trigger engine risk,Input bound and encoding check tested; no hostile regex compiled,Avoid user-controlled pattern compilation unless designed; apply limits and keep runtime patched,OPEN_G3
+SEC-08,P1,Concurrency shutdown/cancellation and worker failures not certified,"Mutex, Queue, Fiber/thread-local behavior checked","Test worker supervision, cancellation, shutdown, error propagation and Ractor only if used",OPEN
+SEC-09,P1,Dependency/native extension compatibility untested on target runtimes,Policy recorded only,Install locked dependencies and build native extensions on both supported target runtimes,OPEN_G3
+SEC-10,P2,Windows path and tempfile behavior not tested,Linux x86_64 only,Add platform jobs only if Windows is part of supported deployment/development matrix,KNOWN_SCOPE_LIMITATION
+SEC-11,P2,No application repository supplied for code-site inventory,Knowledge standard review only,"At skill rollout, run targeted source scan for eval/send/open3/path/deserialize/logging sites in each consumer repo",KNOWN_SCOPE_LIMITATION
