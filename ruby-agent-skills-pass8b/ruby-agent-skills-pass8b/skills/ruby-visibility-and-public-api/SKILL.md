@@ -1,6 +1,6 @@
 ---
 name: ruby-visibility-and-public-api
-description: Public/private/protected visibility and API boundaries. Use when when defining ruby api visibility or reviewing access expectations.
+description: Public/private/protected visibility and API boundaries. Use when defining ruby api visibility or reviewing access expectations.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

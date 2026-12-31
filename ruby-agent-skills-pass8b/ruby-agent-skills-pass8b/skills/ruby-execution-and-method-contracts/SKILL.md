@@ -1,6 +1,6 @@
 ---
 name: ruby-execution-and-method-contracts
-description: Ruby execution, object/message basics and method signatures. Use when when defining or reviewing ruby methods, call sites, receivers, arguments, keyword arguments, forwarding or return values.
+description: Ruby execution, object/message basics and method signatures. Use when defining or reviewing ruby methods, call sites, receivers, arguments, keyword arguments, forwarding or return values.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

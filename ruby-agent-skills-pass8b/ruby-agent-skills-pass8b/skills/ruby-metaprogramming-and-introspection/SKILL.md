@@ -1,6 +1,6 @@
 ---
 name: ruby-metaprogramming-and-introspection
-description: Dynamic dispatch, hooks, reflection, evaluation and dynamic definition. Use when when using method_missing, respond_to_missing?, lifecycle hooks, reflection or eval-family apis.
+description: Dynamic dispatch, hooks, reflection, evaluation and dynamic definition. Use when using method_missing, respond_to_missing?, lifecycle hooks, reflection or eval-family apis.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

@@ -1,6 +1,6 @@
 ---
 name: ruby-feature-loading
-description: require/load semantics, feature resolution and load-path behavior. Use when when adding, loading or debugging ruby features and library entry points.
+description: require/load semantics, feature resolution and load-path behavior. Use when adding, loading or debugging ruby features and library entry points.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

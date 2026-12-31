@@ -1,6 +1,6 @@
 ---
 name: ruby-enumerable-and-enumerator
-description: Enumerable protocols, custom each, Enumerator state and lazy traversal. Use when when implementing collection iteration, external iteration, lazy pipelines or rewind/next behavior.
+description: Enumerable protocols, custom each, Enumerator state and lazy traversal. Use when implementing collection iteration, external iteration, lazy pipelines or rewind/next behavior.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

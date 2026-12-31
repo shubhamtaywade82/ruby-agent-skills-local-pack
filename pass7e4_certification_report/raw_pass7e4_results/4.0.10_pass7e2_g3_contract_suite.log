@@ -1,0 +1,14 @@
+Run options: --seed 31316
+
+# Running:
+
+......../home/nemesis/projects/nemesis-workspace/Ruby_Agent_Skills_Local_Execution_and_Certification_Pack/pass7e4_local_execution_bundle/pass7e2_g3_contract_suite.rb:219: warning: passing arguments to Enumerable#to_set is deprecated
+.....................F..
+
+Finished in 0.241032s, 132.7625 runs/s, 323.6086 assertions/s.
+
+  1) Failure:
+Pass7E2G3ContractSuite#test_mutating_hash_key_state_is_not_a_supported_lookup_pattern [pass7e4_local_execution_bundle/pass7e2_g3_contract_suite.rb:133]:
+Expected :value to be nil.
+
+32 runs, 78 assertions, 1 failures, 0 errors, 0 skips

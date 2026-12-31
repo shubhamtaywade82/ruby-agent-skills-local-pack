@@ -1,6 +1,6 @@
 ---
 name: ruby-scope-identifiers-and-self
-description: Identifier categories, lexical scope, closures and receiver context. Use when when diagnosing local-variable scope, constants, variable lifetime, closures or self changes.
+description: Identifier categories, lexical scope, closures and receiver context. Use when diagnosing local-variable scope, constants, variable lifetime, closures or self changes.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

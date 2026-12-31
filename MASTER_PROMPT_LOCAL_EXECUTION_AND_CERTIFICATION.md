@@ -26,8 +26,8 @@ Act as the lead verification engineer on the user's LOCAL machine. Complete runt
 9. `pass9c_result_adjudication_template.csv`
 10. `pass9d_local_run_plan.csv`
 11. `pass9d_environment_template.json`
-12. `ruby-agent-skills-pass8b.zip`
-13. `pass7e4_local_execution_bundle.zip` — read its own README/instructions for the exact Ruby matrix and six suites.
+12. `ruby-agent-skills-pass8b/` (extracted 28-skill package)
+13. `pass7e4_local_execution_bundle/` — read its own README/instructions for the exact Ruby matrix and six suites.
 
 The 244 run-plan rows are planned runs, not completed runs.
 
@@ -42,7 +42,7 @@ Read current official Agent Skills specification and validator instructions; do 
 Acceptance: all 28 skills have validator evidence; critical structure/metadata defects are fixed and revalidated.
 
 ## Phase 2 — Ruby runtime certification (G3)
-Follow the exact matrix and six prescribed suites in `pass7e4_local_execution_bundle.zip`. Verify/install MRI Ruby 4.0.10 and 4.1.0 from a trusted source. Record `ruby -v`, `RUBY_DESCRIPTION`, RbConfig platform/architecture, OpenSSL, Bundler and gem environment. Run all six suites on both runtimes and preserve exact commands, exit codes, stdout/stderr and test counts. Run security-sensitive checks only in isolated non-production fixtures; never run hostile ReDoS/untrusted payloads against production. Classify failures (code/dependency/runtime/environment/test). If a runtime is unavailable, mark its cells BLOCKED and continue independent safe cells. Do not infer JRuby/TruffleRuby support.
+Follow the exact matrix and six prescribed suites in `pass7e4_local_execution_bundle/`. Verify/install MRI Ruby 4.0.10 and 4.1.0 from a trusted source. Record `ruby -v`, `RUBY_DESCRIPTION`, RbConfig platform/architecture, OpenSSL, Bundler and gem environment. Run all six suites on both runtimes and preserve exact commands, exit codes, stdout/stderr and test counts. Run security-sensitive checks only in isolated non-production fixtures; never run hostile ReDoS/untrusted payloads against production. Classify failures (code/dependency/runtime/environment/test). If a runtime is unavailable, mark its cells BLOCKED and continue independent safe cells. Do not infer JRuby/TruffleRuby support.
 
 Produce `runtime_compatibility_matrix.csv` with runtime, patch, OS/arch, suite, command, exit code, counts, status, failure class and evidence path.
 

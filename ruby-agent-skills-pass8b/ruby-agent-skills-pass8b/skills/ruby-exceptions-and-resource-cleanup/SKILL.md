@@ -1,6 +1,6 @@
 ---
 name: ruby-exceptions-and-resource-cleanup
-description: Exception taxonomy, propagation, recovery and deterministic cleanup. Use when when handling exceptions, retries, ensure, file/resource cleanup or preserving original failures.
+description: Exception taxonomy, propagation, recovery and deterministic cleanup. Use when handling exceptions, retries, ensure, file/resource cleanup or preserving original failures.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

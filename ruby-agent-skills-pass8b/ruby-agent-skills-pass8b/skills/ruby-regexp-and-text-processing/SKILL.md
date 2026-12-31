@@ -1,6 +1,6 @@
 ---
 name: ruby-regexp-and-text-processing
-description: Regexp construction, matching, MatchData, scanning and substitution. Use when when parsing/searching text or using scan, match, sub and gsub.
+description: Regexp construction, matching, MatchData, scanning and substitution. Use when parsing/searching text or using scan, match, sub and gsub.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

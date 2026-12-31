@@ -1,0 +1,34 @@
+RUBY_BIN=/home/nemesis/.rvm/rubies/ruby-4.0.10/bin/ruby
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
+RUBY_VERSION=4.0.10
+RUBY_PLATFORM=x86_64-linux
+RUBY_DESCRIPTION=ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
+MINITEST_VERSION=6.1.0
+/home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/gems/4.0.0/gems/rdoc-7.0.4/lib/rdoc/version.rb:8: warning: already initialized constant RDoc::VERSION
+/home/nemesis/.rvm/gems/ruby-4.0.10/gems/rdoc-8.1.0/lib/rdoc/version.rb:8: warning: previous definition of VERSION was here
+/home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/gems/4.0.0/gems/rdoc-7.0.4/lib/rdoc.rb:68: warning: already initialized constant RDoc::VISIBILITIES
+/home/nemesis/.rvm/gems/ruby-4.0.10/gems/rdoc-8.1.0/lib/rdoc.rb:68: warning: previous definition of VISIBILITIES was here
+/home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/gems/4.0.0/gems/rdoc-7.0.4/lib/rdoc.rb:74: warning: already initialized constant RDoc::DOT_DOC_FILENAME
+/home/nemesis/.rvm/gems/ruby-4.0.10/gems/rdoc-8.1.0/lib/rdoc.rb:74: warning: previous definition of DOT_DOC_FILENAME was here
+/home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/gems/4.0.0/gems/rdoc-7.0.4/lib/rdoc.rb:79: warning: already initialized constant RDoc::GENERAL_MODIFIERS
+/home/nemesis/.rvm/gems/ruby-4.0.10/gems/rdoc-8.1.0/lib/rdoc.rb:79: warning: previous definition of GENERAL_MODIFIERS was here
+/home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/gems/4.0.0/gems/rdoc-7.0.4/lib/rdoc.rb:84: warning: already initialized constant RDoc::CLASS_MODIFIERS
+/home/nemesis/.rvm/gems/ruby-4.0.10/gems/rdoc-8.1.0/lib/rdoc.rb:84: warning: previous definition of CLASS_MODIFIERS was here
+/home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/gems/4.0.0/gems/rdoc-7.0.4/lib/rdoc.rb:89: warning: already initialized constant RDoc::ATTR_MODIFIERS
+/home/nemesis/.rvm/gems/ruby-4.0.10/gems/rdoc-8.1.0/lib/rdoc.rb:89: warning: previous definition of ATTR_MODIFIERS was here
+/home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/gems/4.0.0/gems/rdoc-7.0.4/lib/rdoc.rb:94: warning: already initialized constant RDoc::CONSTANT_MODIFIERS
+/home/nemesis/.rvm/gems/ruby-4.0.10/gems/rdoc-8.1.0/lib/rdoc.rb:94: warning: previous definition of CONSTANT_MODIFIERS was here
+/home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/gems/4.0.0/gems/rdoc-7.0.4/lib/rdoc.rb:99: warning: already initialized constant RDoc::METHOD_MODIFIERS
+/home/nemesis/.rvm/gems/ruby-4.0.10/gems/rdoc-8.1.0/lib/rdoc.rb:99: warning: previous definition of METHOD_MODIFIERS was here
+GEM_VERSION=4.0.20
+BUNDLER_VERSION=4.0.20
+RAKE_VERSION=rake, version 13.4.2
+RDOC_VERSION=8.1.0
+RI_VERSION=ri 8.1.0
+IRB_VERSION=irb 1.19.0 (2026-11-06)
+RUBOCOP_PATH=/home/nemesis/.rvm/gems/ruby-4.0.10/bin/rubocop
+YARD_PATH=NOT_FOUND
+BUNDLE33_PATH=NOT_FOUND
+GEM_HOME=/home/nemesis/.rvm/gems/ruby-4.0.10
+GEM_PATH=/home/nemesis/.rvm/gems/ruby-4.0.10:/home/nemesis/.rvm/gems/ruby-4.0.10@global
+PATH=/home/nemesis/.rvm/gems/ruby-4.0.10/bin:/home/nemesis/.rvm/gems/ruby-4.0.10@global/bin:/home/nemesis/.rvm/rubies/ruby-4.0.10/bin:/home/nemesis/.rvm/bin:/home/nemesis/.gemini/antigravity-cli/bin:/home/nemesis/.opencode/bin:/home/nemesis/.local/share/pnpm/bin:/home/nemesis/.bun/bin:/home/nemesis/.kimi-code/bin:/home/nemesis/.local/bin:/home/nemesis/.local/bin:/home/nemesis/.cursor-server/bin/8e1f540a5e4b70ab51906d5d002d36fe642e5d40/bin/remote-cli:/home/nemesis/.opencode/bin:/home/nemesis/.local/share/pnpm/bin:/home/nemesis/.bun/bin:/home/nemesis/.kimi-code/bin:/home/nemesis/.local/bin:/home/nemesis/.atuin/bin:/home/nemesis/.local/bin:/home/nemesis/.nvm/versions/node/v24.19.0/bin:/home/nemesis/.cargo/bin:/home/nemesis/.cursor-server/bin/8e1f540a5e4b70ab51906d5d002d36fe642e5d40/bin/remote-cli:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files/Microsoft SDKs/Azure/CLI2/wbin:/mnt/c/windows/system32:/mnt/c/windows:/mnt/c/windows/System32/Wbem:/mnt/c/windows/System32/WindowsPowerShell/v1.0:/mnt/c/windows/System32/OpenSSH:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/Users/[REDACTED]/AppData/Local/Microsoft/WindowsApps:/mnt/c/Program Files/HP/OMEN-Broadcast/Common:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0:/mnt/c/WINDOWS/System32/OpenSSH:/mnt/c/Users/[REDACTED]/AppData/Local/nvm:/mnt/c/nvm4w/nodejs:/mnt/c/Program Files/DAX Studio:/mnt/c/Users/[REDACTED]/AppData/Local/Programs/Python/Python313:/mnt/c/Users/[REDACTED]/AppData/Local/Programs/Python/Python313/Scripts:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR:/mnt/c/Program Files/R/R-4.5.0/bin:/mnt/c/Users/[REDACTED]/AppData/Local/Programs/cursor/resources/app/bin:/mnt/c/Program Files/cursor/resources/app/bin:/mnt/c/Program Files/Git/cmd:/mnt/c/Program Files/GitHub CLI:/mnt/c/Users/[REDACTED]/AppData/Local/Programs/muse:/mnt/c/Users/[REDACTED]/.cargo/bin:/mnt/c/Users/[REDACTED]/.kimi-code/bin:/mnt/c/Users/[REDACTED]/AppData/Local/agy/bin:/mnt/c/Users/[REDACTED]/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/[REDACTED]/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/Users/[REDACTED]/AppData/Local/Programs/Azure Data Studio/bin:/mnt/c/Users/[REDACTED]/AppData/Local/Programs/cursor/resources/app/bin:/mnt/c/Program Files/PostgreSQL/17/bin:/mnt/c/Users/[REDACTED]/AppData/Local/Programs/Ollama:/mnt/c/Users/[REDACTED]/AppData/Local/Programs/Microsoft VS Code Insiders/bin:/mnt/c/Users/[REDACTED]/AppData/Local/Programs/Antigravity/bin:/mnt/c/Users/[REDACTED]/.lmstudio/bin:/mnt/c/Users/[REDACTED]/AppData/Local/Programs/Warp/bin:/mnt/c/Users/[REDACTED]/AppData/Local/cursor-agent:/mnt/c/Users/[REDACTED]/AppData/Local/GitHubDesktop/bin:/mnt/c/Users/[REDACTED]/AppData/Local/Microsoft/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20260602-ucrt-x86_64/bin:/mnt/c/Users/[REDACTED]/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin:/mnt/c/Users/[REDACTED]/AppData/Local/Programs/Antigravity IDE/bin:/mnt/c/Users/[REDACTED]/AppData/Local/GitHubCopilotCLI:/mnt/c/Users/[REDACTED]/AppData/Local/Microsoft/WinGet/Links:/home/nemesis/.lmstudio/bin:/home/nemesis/flutter/bin:/home/nemesis/.lmstudio/bin:/home/nemesis/flutter/bin

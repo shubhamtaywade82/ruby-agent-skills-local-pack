@@ -1,6 +1,6 @@
 ---
 name: ruby-safe-subprocesses
-description: Safe command execution, argv boundaries, process lifecycle and status. Use when when spawning external processes or invoking system commands.
+description: Safe command execution, argv boundaries, process lifecycle and status. Use when spawning external processes or invoking system commands.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

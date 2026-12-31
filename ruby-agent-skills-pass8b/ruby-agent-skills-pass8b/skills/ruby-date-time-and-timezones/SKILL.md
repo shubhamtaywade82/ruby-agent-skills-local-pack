@@ -1,6 +1,6 @@
 ---
 name: ruby-date-time-and-timezones
-description: Date/Time construction, arithmetic and timezone policy. Use when when modeling calendar dates, elapsed durations, utc/local time or daylight-saving behavior.
+description: Date/Time construction, arithmetic and timezone policy. Use when modeling calendar dates, elapsed durations, utc/local time or daylight-saving behavior.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

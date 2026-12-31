@@ -1,6 +1,6 @@
 ---
 name: ruby-iteration-and-block-control
-description: Loop, iterator and block control transfer. Use when when working with break, next, redo, yielded blocks and control-flow targets.
+description: Loop, iterator and block control transfer. Use when working with break, next, redo, yielded blocks and control-flow targets.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

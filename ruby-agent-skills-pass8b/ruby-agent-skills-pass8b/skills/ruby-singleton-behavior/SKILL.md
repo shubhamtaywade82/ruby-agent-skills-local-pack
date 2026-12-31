@@ -1,6 +1,6 @@
 ---
 name: ruby-singleton-behavior
-description: Singleton methods, singleton classes and per-object extension. Use when when defining class methods, per-object methods or debugging singleton-class lookup.
+description: Singleton methods, singleton classes and per-object extension. Use when defining class methods, per-object methods or debugging singleton-class lookup.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

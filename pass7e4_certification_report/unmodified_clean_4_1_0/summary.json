@@ -1,0 +1,12 @@
+{
+  "runner": "Pass 7E4",
+  "results_csv": "/home/nemesis/projects/nemesis-workspace/Ruby_Agent_Skills_Local_Execution_and_Certification_Pack/pass7e4_certification_report/unmodified_clean_4_1_0/runtime_results.csv",
+  "summary_txt": "/home/nemesis/projects/nemesis-workspace/Ruby_Agent_Skills_Local_Execution_and_Certification_Pack/pass7e4_certification_report/unmodified_clean_4_1_0/summary.txt",
+  "counts_by_status": {
+    "BLOCKED": 6,
+    "PASS": 4,
+    "FAIL": 2
+  },
+  "certification_claim": false,
+  "note": "Passing test suites are necessary but not sufficient for G3; security residuals and evidence review remain."
+}

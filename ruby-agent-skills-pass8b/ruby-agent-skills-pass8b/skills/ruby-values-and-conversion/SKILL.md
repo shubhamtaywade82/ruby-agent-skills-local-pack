@@ -1,6 +1,6 @@
 ---
 name: ruby-values-and-conversion
-description: Scalar values, literals and strict conversion/input validation. Use when when constructing scalar values or parsing numeric/typed input.
+description: Scalar values, literals and strict conversion/input validation. Use when constructing scalar values or parsing numeric/typed input.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

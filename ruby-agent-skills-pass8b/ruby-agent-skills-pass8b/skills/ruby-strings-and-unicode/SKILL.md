@@ -1,6 +1,6 @@
 ---
 name: ruby-strings-and-unicode
-description: String composition/mutation, encodings, bytes, codepoints and grapheme correctness. Use when when transforming text, measuring strings, comparing encodings or processing unicode.
+description: String composition/mutation, encodings, bytes, codepoints and grapheme correctness. Use when transforming text, measuring strings, comparing encodings or processing unicode.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

@@ -1,6 +1,6 @@
 ---
 name: ruby-equality-and-hash-contracts
-description: Identity, equality, hashing, comparison and Hash-key correctness. Use when when implementing ==, eql?, equal?, hash or <=>, especially for hash/set keys.
+description: Identity, equality, hashing, comparison and Hash-key correctness. Use when implementing ==, eql?, equal?, hash or <=>, especially for hash/set keys.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

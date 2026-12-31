@@ -1,0 +1,41 @@
+Run options: --seed 34550
+
+# Running:
+
+.E.F.....EF...
+
+Finished in 2.902183s, 4.8240 runs/s, 13.0936 assertions/s.
+
+  1) Error:
+Pass7C6QualityToolingSmokeTest#test_ruby_toolchain_commands_are_available:
+Errno::ENOENT: No such file or directory - bundle3.3
+    /home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/4.0.0/open3.rb:534:in 'Kernel#spawn'
+    /home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/4.0.0/open3.rb:534:in 'Open3.popen_run'
+    /home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/4.0.0/open3.rb:235:in 'Open3.popen3'
+    /home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/4.0.0/open3.rb:658:in 'Open3.capture3'
+    pass7e4_local_execution_bundle/pass7c6_quality_tooling_smoke.rb:181:in 'block in Pass7C6QualityToolingSmokeTest#test_ruby_toolchain_commands_are_available'
+    pass7e4_local_execution_bundle/pass7c6_quality_tooling_smoke.rb:180:in 'Array#each'
+    pass7e4_local_execution_bundle/pass7c6_quality_tooling_smoke.rb:180:in 'Pass7C6QualityToolingSmokeTest#test_ruby_toolchain_commands_are_available'
+
+  2) Failure:
+Pass7C6QualityToolingSmokeTest#test_ri_can_display_a_core_api_reference [pass7e4_local_execution_bundle/pass7c6_quality_tooling_smoke.rb:190]:
+ri failed: Nothing known about String
+
+
+  3) Error:
+Pass7C6QualityToolingSmokeTest#test_bundler_lockfile_and_rake_task_are_reproducible_locally:
+Errno::ENOENT: No such file or directory - bundle3.3
+    /home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/4.0.0/open3.rb:534:in 'Kernel#spawn'
+    /home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/4.0.0/open3.rb:534:in 'Open3.popen_run'
+    /home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/4.0.0/open3.rb:235:in 'Open3.popen3'
+    /home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/4.0.0/open3.rb:658:in 'Open3.capture3'
+    pass7e4_local_execution_bundle/pass7c6_quality_tooling_smoke.rb:154:in 'block in Pass7C6QualityToolingSmokeTest#test_bundler_lockfile_and_rake_task_are_reproducible_locally'
+    /home/nemesis/.rvm/rubies/ruby-4.0.10/lib/ruby/4.0.0/tmpdir.rb:105:in 'Dir.mktmpdir'
+    pass7e4_local_execution_bundle/pass7c6_quality_tooling_smoke.rb:120:in 'Pass7C6QualityToolingSmokeTest#test_bundler_lockfile_and_rake_task_are_reproducible_locally'
+
+  4) Failure:
+Pass7C6QualityToolingSmokeTest#test_unavailable_optional_tools_are_reported_without_installing_them [pass7e4_local_execution_bundle/pass7c6_quality_tooling_smoke.rb:212]:
+Expected: false
+  Actual: true
+
+14 runs, 38 assertions, 2 failures, 2 errors, 0 skips

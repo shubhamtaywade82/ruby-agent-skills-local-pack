@@ -1,6 +1,6 @@
 ---
 name: ruby-tooling-and-runtime-configuration
-description: Ruby, IRB, RubyGems, Bundler, Rake, RDoc, runtime/toolchain configuration. Use when when configuring a ruby project, dependencies, local workflow or ci toolchain.
+description: Ruby, IRB, RubyGems, Bundler, Rake, RDoc, runtime/toolchain configuration. Use when configuring a ruby project, dependencies, local workflow or ci toolchain.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

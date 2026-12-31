@@ -1,5 +1,7 @@
 # Does the agent kit help? Results from December 31, 2026
 
+> Note: The benchmark evidence referenced below (`frozen/`, `diffs/`, `out/`, `map.json`, `scores.json`, `labels.json`, `usage.json`, `v1/`, `start-app.zip`, `proof/`) is not included in this local execution pack; this file is the results summary only.
+
 **Yes, on this small test, after one fix.** With the first version the code was safer and better tested but heavier, and
 by the rule set beforehand that was "no clear difference". With the fixed version the kit side won all four blind
 reviews. This is a small sample with one strong model, so it is a sign and not proof.

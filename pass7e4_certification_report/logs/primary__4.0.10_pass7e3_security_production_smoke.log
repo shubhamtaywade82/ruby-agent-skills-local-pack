@@ -1,0 +1,37 @@
+Run options: --seed 54569
+
+# Running:
+
+........E..................E.F
+
+Finished in 0.209243s, 143.3739 runs/s, 200.7234 assertions/s.
+
+  1) Error:
+Pass7E3SecurityProductionSmoke#test_json_boundary_does_not_enable_object_additions:
+ArgumentError: unknown keyword: create_additions
+    /home/nemesis/.rvm/gems/ruby-4.0.10/gems/json-3.2.0/lib/json/common.rb:298:in 'JSON::Ext::Parser.parse'
+    /home/nemesis/.rvm/gems/ruby-4.0.10/gems/json-3.2.0/lib/json/common.rb:298:in 'JSON.parse'
+    pass7e4_local_execution_bundle/pass7e3_security_production_smoke.rb:71:in 'Pass7E3::JsonBoundary#parse'
+    pass7e4_local_execution_bundle/pass7e3_security_production_smoke.rb:235:in 'Pass7E3SecurityProductionSmoke#test_json_boundary_does_not_enable_object_additions'
+
+  2) Error:
+Pass7E3SecurityProductionSmoke#test_json_boundary_parses_expected_shape:
+ArgumentError: unknown keyword: create_additions
+    /home/nemesis/.rvm/gems/ruby-4.0.10/gems/json-3.2.0/lib/json/common.rb:298:in 'JSON::Ext::Parser.parse'
+    /home/nemesis/.rvm/gems/ruby-4.0.10/gems/json-3.2.0/lib/json/common.rb:298:in 'JSON.parse'
+    pass7e4_local_execution_bundle/pass7e3_security_production_smoke.rb:71:in 'Pass7E3::JsonBoundary#parse'
+    pass7e4_local_execution_bundle/pass7e3_security_production_smoke.rb:220:in 'Pass7E3SecurityProductionSmoke#test_json_boundary_parses_expected_shape'
+
+  3) Failure:
+Pass7E3SecurityProductionSmoke#test_json_boundary_rejects_excessive_nesting [pass7e4_local_execution_bundle/pass7e3_security_production_smoke.rb:230]:
+[Pass7E3::RejectedInput] exception expected, not
+Class: <ArgumentError>
+Message: <"unknown keyword: create_additions">
+---Backtrace---
+/home/nemesis/.rvm/gems/ruby-4.0.10/gems/json-3.2.0/lib/json/common.rb:298:in 'JSON::Ext::Parser.parse'
+/home/nemesis/.rvm/gems/ruby-4.0.10/gems/json-3.2.0/lib/json/common.rb:298:in 'JSON.parse'
+/home/nemesis/projects/nemesis-workspace/Ruby_Agent_Skills_Local_Execution_and_Certification_Pack/pass7e4_local_execution_bundle/pass7e3_security_production_smoke.rb:71:in 'Pass7E3::JsonBoundary#parse'
+/home/nemesis/projects/nemesis-workspace/Ruby_Agent_Skills_Local_Execution_and_Certification_Pack/pass7e4_local_execution_bundle/pass7e3_security_production_smoke.rb:230:in 'block in Pass7E3SecurityProductionSmoke#test_json_boundary_rejects_excessive_nesting'
+---------------
+
+30 runs, 42 assertions, 1 failures, 2 errors, 0 skips

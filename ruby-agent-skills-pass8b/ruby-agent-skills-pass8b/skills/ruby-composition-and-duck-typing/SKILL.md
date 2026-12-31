@@ -1,6 +1,6 @@
 ---
 name: ruby-composition-and-duck-typing
-description: Composition, delegation and capability-based collaboration. Use when when designing collaborators around behavior/protocols rather than shared ancestry.
+description: Composition, delegation and capability-based collaboration. Use when designing collaborators around behavior/protocols rather than shared ancestry.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

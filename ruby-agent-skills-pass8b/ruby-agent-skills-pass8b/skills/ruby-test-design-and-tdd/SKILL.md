@@ -1,6 +1,6 @@
 ---
 name: ruby-test-design-and-tdd
-description: Framework-neutral test design, TDD, behavioral contracts and regression strategy. Use when when designing test boundaries, reproducing bugs or choosing test evidence independent of a specific framework.
+description: Framework-neutral test design, TDD, behavioral contracts and regression strategy. Use when designing test boundaries, reproducing bugs or choosing test evidence independent of a specific framework.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

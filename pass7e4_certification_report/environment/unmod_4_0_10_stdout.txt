@@ -1,0 +1,11 @@
+4.0.10: runtime detected (4.0.10)
+  pass7c3_p0_security_runtime_smoke.rb             PASS (exit 0)
+  pass7c4_p1_core_object_smoke.rb                  PASS (exit 0)
+  pass7c5_p1_call_data_io_runtime_smoke.rb         PASS (exit 0)
+  pass7c6_quality_tooling_smoke.rb                 FAIL (exit 1)
+  pass7e2_g3_contract_suite.rb                     PASS (exit 0)
+  pass7e3_security_production_smoke.rb             PASS (exit 0)
+4.1.0: BLOCKED — executable not found: /nonexistent-skip-for-isolated-pass
+
+Suite totals: total=12 pass=5 fail=1 blocked=6
+G3_MATRIX=FAIL

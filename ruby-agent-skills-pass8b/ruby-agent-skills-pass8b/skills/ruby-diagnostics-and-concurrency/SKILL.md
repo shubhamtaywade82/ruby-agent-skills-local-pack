@@ -1,6 +1,6 @@
 ---
 name: ruby-diagnostics-and-concurrency
-description: Backtraces, runtime diagnostics, threads, fibers, processes and shared state. Use when when diagnosing runtime call stacks or managing concurrent work and shared mutable state.
+description: Backtraces, runtime diagnostics, threads, fibers, processes and shared state. Use when diagnosing runtime call stacks or managing concurrent work and shared mutable state.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

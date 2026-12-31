@@ -1,6 +1,6 @@
 ---
 name: ruby-predicates-and-branching
-description: Truthiness, Boolean logic, predicates, conditional expressions and case matching. Use when when writing predicates, guards, conditionals, case expressions or boolean apis.
+description: Truthiness, Boolean logic, predicates, conditional expressions and case matching. Use when writing predicates, guards, conditionals, case expressions or boolean apis.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

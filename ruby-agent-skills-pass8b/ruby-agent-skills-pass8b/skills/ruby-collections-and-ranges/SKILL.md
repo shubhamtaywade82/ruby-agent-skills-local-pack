@@ -1,6 +1,6 @@
 ---
 name: ruby-collections-and-ranges
-description: Array, Hash, Range and Set semantics. Use when when selecting or using ruby collection/data-structure behavior, range coverage or key lookup.
+description: Array, Hash, Range and Set semantics. Use when selecting or using ruby collection/data-structure behavior, range coverage or key lookup.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

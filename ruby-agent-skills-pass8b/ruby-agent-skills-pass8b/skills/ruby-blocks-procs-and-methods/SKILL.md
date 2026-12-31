@@ -1,6 +1,6 @@
 ---
 name: ruby-blocks-procs-and-methods
-description: Blocks, yield, Proc, lambda, Method and UnboundMethod. Use when when passing behavior, forwarding blocks, creating callable objects or binding method objects.
+description: Blocks, yield, Proc, lambda, Method and UnboundMethod. Use when passing behavior, forwarding blocks, creating callable objects or binding method objects.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

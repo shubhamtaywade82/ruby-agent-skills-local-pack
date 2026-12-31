@@ -1,6 +1,6 @@
 ---
 name: ruby-io-and-filesystem-safety
-description: IO streams, file handles, temporary files, paths and directory operations. Use when when reading/writing files, managing handles, constructing paths or inspecting directories.
+description: IO streams, file handles, temporary files, paths and directory operations. Use when reading/writing files, managing handles, constructing paths or inspecting directories.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

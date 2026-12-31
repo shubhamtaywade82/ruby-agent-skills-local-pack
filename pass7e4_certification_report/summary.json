@@ -1,0 +1,146 @@
+{
+  "work_package": "PASS7E4-G3-LOCAL-CERTIFICATION",
+  "g3_decision": "CONDITIONALLY_CERTIFIED_WITH_EXPLICIT_RESTRICTIONS",
+  "certification_claim": "conditional_within_tested_scope_only",
+  "platform": "Linux x86_64 (WSL2 Ubuntu 22.04.5 LTS, kernel 6.18.33.2-microsoft-standard-WSL2)",
+  "repo_commit": "9fc7455d75cf2afe28edfd6ae7955d1d4103ac60",
+  "repo_branch": "main",
+  "official_tarball_checksums_verified": {
+    "ruby-4.0.10.tar.gz": {
+      "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
+      "matches_ruby_lang_org": true
+    },
+    "ruby-4.1.0.tar.gz": {
+      "sha256": "26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3",
+      "matches_ruby_lang_org": true
+    }
+  },
+  "runtime_binaries": {
+    "4.0.10": {
+      "path": "/home/nemesis/.rvm/rubies/ruby-4.0.10/bin/ruby",
+      "sha256": "a02e59e7d22cddd57ffb47ee2f7ed11a0dd1bfedbb04deb72b127d890bbe16f3",
+      "json_default": "2.18.3",
+      "minitest_default": "6.0.0"
+    },
+    "4.1.0": {
+      "path": "/home/nemesis/.rvm/rubies/ruby-4.1.0/bin/ruby",
+      "sha256": "d17aff4ed2e08508db1832342b92f1e05fc3b5450c955b81a97789b98ae135ac",
+      "json_default": "3.3.2",
+      "minitest_default": "6.1.0"
+    }
+  },
+  "historical_baseline_per_runtime": {
+    "suites": 6,
+    "runs": 185,
+    "assertions": 410
+  },
+  "unmodified_clean_isolated_matrix": {
+    "expected_combinations": 12,
+    "executed_combinations": 12,
+    "overall": {
+      "by_status": {
+        "PASS": 9,
+        "FAIL": 3
+      },
+      "observed_minitest_totals": {
+        "runs": 370,
+        "assertions": 793,
+        "failures": 3,
+        "errors": 6,
+        "skips": 0
+      }
+    },
+    "runtime_4_0_10": {
+      "by_status": {
+        "PASS": 5,
+        "FAIL": 1
+      },
+      "observed_minitest_totals": {
+        "runs": 185,
+        "assertions": 398,
+        "failures": 1,
+        "errors": 2,
+        "skips": 0
+      }
+    },
+    "runtime_4_1_0": {
+      "by_status": {
+        "PASS": 4,
+        "FAIL": 2
+      },
+      "observed_minitest_totals": {
+        "runs": 185,
+        "assertions": 395,
+        "failures": 2,
+        "errors": 4,
+        "skips": 0
+      }
+    }
+  },
+  "patched_candidate_clean_isolated_matrix": {
+    "patch_diff": "patched_suite_candidates/PATCHES.diff",
+    "original_bundle_modified": false,
+    "expected_combinations": 12,
+    "executed_combinations": 12,
+    "overall": {
+      "by_status": {
+        "PASS": 12
+      },
+      "observed_minitest_totals": {
+        "runs": 370,
+        "assertions": 832,
+        "failures": 0,
+        "errors": 0,
+        "skips": 2
+      }
+    },
+    "runtime_4_0_10": {
+      "by_status": {
+        "PASS": 6
+      },
+      "observed_minitest_totals": {
+        "runs": 185,
+        "assertions": 416,
+        "failures": 0,
+        "errors": 0,
+        "skips": 1
+      }
+    },
+    "runtime_4_1_0": {
+      "by_status": {
+        "PASS": 6
+      },
+      "observed_minitest_totals": {
+        "runs": 185,
+        "assertions": 416,
+        "failures": 0,
+        "errors": 0,
+        "skips": 1
+      }
+    }
+  },
+  "initial_primary_gemset_run_preserved": {
+    "note": "Initial rvm ruby-4.0.10 gemset run (json 3.2.0, rubocop installed, 4.1.0 missing) preserved verbatim in raw_pass7e4_results/ and logs/primary__*.log",
+    "runtime_4_0_10": {
+      "by_status": {
+        "PASS": 3,
+        "FAIL": 3
+      },
+      "observed_minitest_totals": {
+        "runs": 185,
+        "assertions": 393,
+        "failures": 4,
+        "errors": 4,
+        "skips": 0
+      }
+    }
+  },
+  "conditions_and_restrictions": [
+    "Original unmodified bundle remains frozen; suite fixes live in patched_suite_candidates/ pending owner adoption.",
+    "pass7c6 test_ri_can_display_a_core_api_reference is SKIPPED on both runtimes (built with --disable-install-doc).",
+    "Unmodified pass7e3 fails on Ruby 4.1.0 default json 3.3.2 because JSON.parse removed create_additions keyword.",
+    "Consuming application security/auth/logger/APM/dependency-build controls (SEC-02..SEC-09, SEC-12) remain open.",
+    "Platform scope is Linux x86_64 (WSL2 Ubuntu 22.04.5 LTS) only; native Windows, macOS, JRuby, TruffleRuby are excluded.",
+    "Independent human/external G3 sign-off pending."
+  ]
+}

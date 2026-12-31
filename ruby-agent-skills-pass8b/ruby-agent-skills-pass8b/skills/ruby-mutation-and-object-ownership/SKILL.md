@@ -1,6 +1,6 @@
 ---
 name: ruby-mutation-and-object-ownership
-description: Mutation, aliasing, copying, freezing and ownership boundaries. Use when when deciding whether to mutate, copy, freeze or expose mutable objects.
+description: Mutation, aliasing, copying, freezing and ownership boundaries. Use when deciding whether to mutate, copy, freeze or expose mutable objects.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

@@ -1,6 +1,6 @@
 ---
 name: ruby-inheritance-and-module-lookup
-description: Inheritance, subtype contracts, modules, mixins, namespaces and lookup. Use when when using superclass relationships, include/prepend/extend, super or namespace composition.
+description: Inheritance, subtype contracts, modules, mixins, namespaces and lookup. Use when using superclass relationships, include/prepend/extend, super or namespace composition.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

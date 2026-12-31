@@ -1,6 +1,6 @@
 ---
 name: ruby-performance-and-benchmarking
-description: Complexity, profiling, benchmarking and optimization evidence. Use when when evaluating algorithmic complexity or measuring ruby performance.
+description: Complexity, profiling, benchmarking and optimization evidence. Use when evaluating algorithmic complexity or measuring ruby performance.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

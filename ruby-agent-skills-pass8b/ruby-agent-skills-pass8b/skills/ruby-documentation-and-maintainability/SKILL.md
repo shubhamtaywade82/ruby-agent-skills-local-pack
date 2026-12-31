@@ -1,6 +1,6 @@
 ---
 name: ruby-documentation-and-maintainability
-description: Naming, documentation, readability and maintainable change boundaries. Use when when reviewing code clarity, comments, api docs and maintainability.
+description: Naming, documentation, readability and maintainable change boundaries. Use when reviewing code clarity, comments, api docs and maintainability.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified

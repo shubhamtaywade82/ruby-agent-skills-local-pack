@@ -1,6 +1,6 @@
 ---
 name: ruby-classes-and-encapsulation
-description: Class/instance state, initialization, accessors and encapsulation. Use when when defining class responsibilities, initialization, state ownership or attribute apis.
+description: Class/instance state, initialization, accessors and encapsulation. Use when defining class responsibilities, initialization, state ownership or attribute apis.
 metadata:
   project: ruby-agent-skills
   status: draft-not-technically-certified
