@@ -2,6 +2,8 @@
 
 > Note: The benchmark evidence referenced below (`frozen/`, `diffs/`, `out/`, `map.json`, `scores.json`, `labels.json`, `usage.json`, `v1/`, `start-app.zip`, `proof/`) is not included in this local execution pack; this file is the results summary only.
 
+> Scope: this file summarizes the December 31, 2026 agent-kit benchmark (guides and agent kit), not the Pass 7E4 Ruby runtime certification. For runtime evidence and the conditional G3 decision, see [`evaluation/pass7e4/report/README.md`](../../evaluation/pass7e4/report/README.md).
+
 **Yes, on this small test, after one fix.** With the first version the code was safer and better tested but heavier, and
 by the rule set beforehand that was "no clear difference". With the fixed version the kit side won all four blind
 reviews. This is a small sample with one strong model, so it is a sign and not proof.

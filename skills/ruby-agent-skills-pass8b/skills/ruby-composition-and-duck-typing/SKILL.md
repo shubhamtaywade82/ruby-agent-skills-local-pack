@@ -21,7 +21,7 @@ Do not use for Ruby's low-level dynamic dispatch implementation.
 Apply the canonical rules listed below only when the task falls within this skill's trigger. Preserve Ruby's documented semantics, make behavior explicit, and prefer the smallest change that maintains the consuming repository's established contracts.
 
 - **Canonical IDs:** `RUBY-OBJ-005`
-- **Version policy:** MRI Ruby `>= 4.0.10, < 4.2` is the approved target range; execution certification is pending.
+- **Version policy:** MRI Ruby `>= 4.0.10, < 4.2` is the approved target range; Pass 7E4 provides conditional local runtime evidence on MRI Ruby 4.0.10/4.1.0 with explicit restrictions, and G3 sign-off remains pending.
 - **Evidence:** source-backed claims, cross-source synthesis, official documentation and engineering recommendations must remain distinguishable. Runtime claims require named runtime evidence.
 
 ## Required workflow

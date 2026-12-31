@@ -1,5 +1,7 @@
 # Pass 7E4 — Local G3 Execution & Certification Handoff
 
+> **Historical handoff note (2027-01-01 restructure):** This supplement describes the original handoff state, before the missing artifacts were supplied. The canonical runnable bundle is now `../bundle/` and the execution evidence/report is `../report/`; do not use this supplement as the current execution package.
+
 ## Package status
 
 This is a **handoff supplement**, not a falsely complete runnable matrix. The source inventory currently available to this session contains the local execution guide and the Pass 7C6 quality/tooling suite. The remaining five suite files, matrix runner, and three Pass 7E4 CSV control files named by the guide were not available as retrievable raw artifacts in this session.

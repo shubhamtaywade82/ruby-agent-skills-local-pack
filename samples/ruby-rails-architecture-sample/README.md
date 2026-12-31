@@ -1,4 +1,4 @@
-# Sample apps for ruby-rails-architecture.md
+# Sample apps for [ruby-rails-architecture.md](../../docs/guides/ruby-rails-architecture.md)
 
 `app/` is the worked example (sections 6 to 11 and 14). `app-after-split/` adds section 13.
 

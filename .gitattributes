@@ -1,0 +1,2 @@
+# Preserve exact bytes: SHA256SUMS and raw evidence depend on them.
+* -text

@@ -5,7 +5,7 @@ All raw logs are preserved unaltered across `logs/`:
 - `logs/unmod_clean__*.log` — unmodified canonical suites on clean isolated `4.0.10` and `4.1.0`
 - `logs/patched_clean__*.log` — owner-approved patched candidates (`patched_suite_candidates/PATCHES.diff`) on clean isolated `4.0.10` and `4.1.0`
 
-No original file in `evaluation/pass7e4/bundle/` was modified.
+Baseline runs used unmodified copies of the original suites. The approved fixes identified below were subsequently applied to the canonical `evaluation/pass7e4/bundle/` and verified in the final matrix; pre-fix logs are preserved verbatim.
 
 ## Triage Summary
 
@@ -36,4 +36,4 @@ No original file in `evaluation/pass7e4/bundle/` was modified.
 
 ### 4. Former Block: MRI Ruby `4.1.0` — RESOLVED
 
-- Downloaded from `https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz`, verified SHA-256 `26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3` against `ruby-lang.org`, built cleanly into `/home/nemesis/.rvm/rubies/ruby-4.1.0`, and executed across all 6 suites (unmodified and patched).
+- Downloaded from `https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz`, verified SHA-256 `26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3` against `ruby-lang.org`, built cleanly into `$HOME/.rvm/rubies/ruby-4.1.0`, and executed across all 6 suites (unmodified and patched).

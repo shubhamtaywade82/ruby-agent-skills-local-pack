@@ -14,21 +14,29 @@ Repository name: `ruby-agent-skills-local-pack` (restructured from `Ruby_Agent_S
 - `samples/agent-kit/` — Rails/Ruby agent kit sample, including its bundled copies of the five guides.
 - `samples/ruby-rails-architecture-sample/` — worked Rails architecture sample (`app/` and `app-after-split/`).
 - `docs/guides/` — the five Ruby/Rails guides. They are byte-identical to `samples/agent-kit/docs/guides/`; the sample copy is kept intact so `samples/agent-kit/install.sh` remains self-contained.
-- `docs/inventory/Ruby_Engineering_Knowledge_Inventory_Pass5R_Pass9D.md` — cumulative knowledge inventory.
+- `docs/inventory/Ruby_Engineering_Knowledge_Inventory_Pass5R_Pass9D.md` — cumulative knowledge inventory through Pass 9D, with a post-Pass-9D Pass 7E4 addendum.
 - `docs/results/RESULTS.md` — agent-kit benchmark results summary.
+- `scripts/verify.sh` — automated verification for checksums, manifests, tests, skills, guides and shell syntax.
+- `scripts/update_checksums.py` — regenerates the report-local and repository-root SHA-256 manifests.
+- `LICENSE` — MIT license.
 
 ### Historical Pass 7E4 materials
 
 - `evaluation/pass7e4/bundle/` — canonical runtime bundle; run this copy.
-- `evaluation/pass7e4/report/` — certification evidence package. Raw logs and evidence CSV/JSON files are preserved byte-identical and contain the pre-restructure paths (including absolute paths) from the original local run. Narrative Markdown documents were updated to the new layout and `evaluation/pass7e4/report/SHA256SUMS` was regenerated.
-- `evaluation/pass7e4/supplemental/` — original handoff supplement. It is not hash-identical to the canonical bundle and must not be executed without reconciliation.
+- `evaluation/pass7e4/report/` — certification evidence package. Raw logs and evidence CSV/JSON files are preserved byte-identical and contain the pre-restructure paths (including absolute paths) from the original local run. Narrative Markdown documents were updated to the new layout, contradictions were reconciled, and `evaluation/pass7e4/report/SHA256SUMS` was regenerated. Reproduction instructions write to a fresh output directory and warn against overwriting certified evidence.
+- `evaluation/pass7e4/supplemental/` — original historical handoff supplement. It is not hash-identical to the canonical bundle and must not be executed without reconciliation; its README points to the canonical bundle and report.
 
 ## Layout
 
 ```text
 .
 ├── README.md
+├── LICENSE
 ├── SHA256SUMS
+├── .gitignore
+├── .gitattributes
+├── .github/
+│   └── workflows/verify.yml
 ├── docs/
 │   ├── MASTER_PROMPT_LOCAL_EXECUTION_AND_CERTIFICATION.md
 │   ├── PASS9B_TASK_EVALUATION_PROTOCOL.md
@@ -48,13 +56,24 @@ Repository name: `ruby-agent-skills-local-pack` (restructured from `Ruby_Agent_S
 ├── samples/
 │   ├── agent-kit/
 │   └── ruby-rails-architecture-sample/
+├── scripts/
+│   ├── update_checksums.py
+│   └── verify.sh
 └── skills/
     └── ruby-agent-skills-pass8b/
 ```
 
 ## Verification
 
-Run from the repository root:
+Run the complete verification suite from the repository root:
+
+```bash
+bash scripts/verify.sh
+```
+
+It verifies the root and report SHA-256 manifests, the Pass 7E4 bundle manifest, the Pass 9 validator tests, skill manifest/frontmatter consistency, guide duplicate parity, and shell syntax. `.github/workflows/verify.yml` runs the same script in CI.
+
+Manual counterparts:
 
 ```bash
 sha256sum -c SHA256SUMS
@@ -62,7 +81,15 @@ sha256sum -c SHA256SUMS
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evaluation/pass9/tests
 ```
 
-The root `SHA256SUMS` covers every regular repository file except itself and local tool state directories (`.git`, `.ai-kit`, `.ruby-lsp`). The report-local `SHA256SUMS` covers every file in `evaluation/pass7e4/report/` except itself.
+After an intentional edit to tracked files, regenerate both manifests from the repository root:
+
+```bash
+python3 scripts/update_checksums.py
+```
+
+The script rewrites `evaluation/pass7e4/report/SHA256SUMS` first, then the root `SHA256SUMS`. The root manifest covers every regular repository file except itself and local tool/generated state directories (`.git`, `.ai-kit`, `.ruby-lsp`, `pass9d-results`, `__pycache__`). The report-local manifest covers every file in `evaluation/pass7e4/report/` except itself.
+
+Local tool state is ignored by `.gitignore`. If a local log under `.ai-kit/reports/` was previously committed in a clone, untrack it without deleting it with `git rm --cached <path>`.
 
 Validate Pass 9D result JSONL from the repository root:
 
@@ -70,11 +97,20 @@ Validate Pass 9D result JSONL from the repository root:
 python3 evaluation/pass9/validate_pass9d_results.py pass9d-results/*/results.jsonl
 ```
 
-## Status and scope
+Do not run the Pass 7E4 matrix with `PASS7E4_OUTPUT_DIR` unset or pointed at existing report evidence; see `evaluation/pass7e4/report/README.md`.
 
-- Pass 9A/9B/9C/9D agent evaluation is planned: all 244 run-plan rows start as `NOT_RUN`, and this package does not claim those agent-harness runs have passed. G4 remains open.
-- Pass 7E4 contains completed local MRI Ruby `4.0.10` and `4.1.0` execution evidence with a **conditional** G3 decision and explicit restrictions; independent human/external review is still pending. See `evaluation/pass7e4/report/README.md` and `certification_decision.md`.
-- The 28 skills remain draft until the documented local certification gates are adjudicated.
+## Gate status and scope
+
+| Gate | Status | Evidence / notes |
+|---|---|---|
+| G1 — Source completeness | Open | The inventory records remaining source gaps and limits; no G1 completion claim. |
+| G2 — Knowledge/skill completeness | In progress | All 47 canonical rules have first normalized drafts and 28 draft skills exist; final adjudication/sign-off remains open. |
+| G3 — Technical validation | Conditional | Pass 7E4 local MRI Ruby `4.0.10`/`4.1.0` evidence: 12/12 × 2 consecutive runs (185 runs / 416 assertions / 0 failures / 0 errors / 1 explicit `ri` skip per runtime), **`CONDITIONALLY_CERTIFIED_WITH_EXPLICIT_RESTRICTIONS`**; independent human/external review pending. See `evaluation/pass7e4/report/README.md` and `certification_decision.md`. |
+| G4 — Agent readiness | Open | The Pass 9A/9B/9C/9D run plan has 244 rows, all `NOT_RUN`; official `skills-ref` validation and agent-harness runs are not yet completed. |
+| Overall certification | Not achieved | G1, G2 and G4 remain open; G3 is conditional pending review of explicit restrictions. |
+
+- Pass 9A/9B/9C/9D agent evaluation is planned; this package does not claim those agent-harness runs have passed.
+- The 28 skills remain draft (`DRAFT_NOT_TECHNICALLY_CERTIFIED`) until the documented local certification gates are adjudicated.
 - Use synthetic fixtures and non-sensitive data only. No remote push, PR, merge, release or deployment is authorized.
 
 ## Path map (old → new)
@@ -98,3 +134,7 @@ python3 evaluation/pass9/validate_pass9d_results.py pass9d-results/*/results.jso
 | `ruby-agent-skills-pass8b/ruby-agent-skills-pass8b/` | `skills/ruby-agent-skills-pass8b/` |
 | `agent-kit/` | `samples/agent-kit/` |
 | `ruby-rails-architecture-sample/ruby-rails-architecture-sample/` | `samples/ruby-rails-architecture-sample/` |
+
+## License
+
+MIT — see `LICENSE`.

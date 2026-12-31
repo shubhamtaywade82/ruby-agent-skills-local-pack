@@ -1,6 +1,6 @@
 # Static Review — Pass 7E4 Runner and Six Suites
 
-Reviewed read-only prior to execution. Source directory: `evaluation/pass7e4/bundle/` (all 17 manifest-listed files verified against `pass7e4_package_manifest.csv`). None of the normative suite files or runner were modified.
+Reviewed read-only prior to execution against the pre-fix baseline. Source directory: `evaluation/pass7e4/bundle/` (manifest-listed files verified against `pass7e4_package_manifest.csv` at review time). This document records the pre-fix findings; the approved fixes listed in `certification_decision.md` were applied to the canonical bundle afterward and verified by the final matrix. See the remediation-status section below.
 
 > A static review is not runtime evidence. Findings below are classified as `CONFIRMED`, `RISK`, `UNVERIFIED`, or `NOT_APPLICABLE`.
 
@@ -21,12 +21,20 @@ Reviewed read-only prior to execution. Source directory: `evaluation/pass7e4/bun
 | SR-11 | `pass7e3_security_production_smoke.rb:71` | `CONFIRMED` | Passes `create_additions: false` to `JSON.parse`. Works on bundled `json 2.18.3`, raises `ArgumentError: unknown keyword: create_additions` on `json 3.2.0` (which removed `create_additions`). |
 | SR-12 | `pass7e2_g3_contract_suite.rb:129-135`, `pass7c3_p0_security_runtime_smoke.rb:312-318`, `pass7c4_p1_core_object_smoke.rb:427-440` | `CONFIRMED` | Mutated-hash-key lookup tests store a single key in a Hash (`ar_table`) whose `eql?` returns `true` for self-identity (`value == value`) and assume `hash[key]` returns `nil`. In MRI 4.0.10, `ar_table` compares only the low 8 bits of `key.hash`; with per-process randomized SipHash seeds, this flakes with probability ~1/256 per process. |
 | SR-13 | `pass7e2_g3_contract_suite.rb:214-221` | `CONFIRMED` | On Ruby `< 4.1.0`, `[1, 2].to_set(Set)` is intentionally tested and emits the expected deprecation warning on Ruby 4.0.10 (`warning: passing arguments to Enumerable#to_set is deprecated`). |
-| SR-14 | `pass7e2_g3_contract_suite.rb:298-307` | `UNVERIFIED` | `test_net_http_does_not_implicitly_load_resolv_in_ruby_41` asserts `resolv.rb` IS loaded on `< 4.1.0` and NOT loaded on `>= 4.1.0`; 4.1.0 branch not executed because Ruby 4.1.0 is unavailable. |
+| SR-14 | `pass7e2_g3_contract_suite.rb:298-307` | `UNVERIFIED` | `test_net_http_does_not_implicitly_load_resolv_in_ruby_41` asserts `resolv.rb` IS loaded on `< 4.1.0` and NOT loaded on `>= 4.1.0`; 4.1.0 branch was not executed at review time because Ruby 4.1.0 was unavailable (subsequently verified by the final matrix; see remediation status). |
 | SR-15 | All 6 suites | `CONFIRMED` | No network calls, no production access, no credential reads, no destructive filesystem operations outside `Dir.mktmpdir` / `Tempfile.create` blocks. |
 | SR-16 | `pass7c3`, `pass7c4`, `pass7c5`, `pass7e2`, `pass7e3` | `CONFIRMED` | Deterministic fixture cleanup via `Dir.mktmpdir`, `Tempfile.create`, and `ensure` blocks restoring `Thread.current`, `Fiber[]`, `$LOAD_PATH`, `$LOADED_FEATURES`, and globals. |
 | SR-17 | `pass7e4_test_suite_inventory.csv` vs `run_pass7e4_matrix.sh` | `CONFIRMED` | All six suite filenames in the CSV exactly match the `SUITES` array in `run_pass7e4_matrix.sh`. |
 | SR-18 | `evaluation/pass7e4/supplemental/artifacts/pass7c6_quality_tooling_smoke.rb` vs `evaluation/pass7e4/bundle/pass7c6_quality_tooling_smoke.rb` | `CONFIRMED` | Duplicate filename with differing SHA-256 (`80d540a1...` vs manifest-verified `d01575a0...`; formatting/whitespace/heredoc edits). Same for `PASS7E4_LOCAL_EXECUTION_GUIDE.md` (`04fc34d4...` vs `0c8f7311...`). Canonical `evaluation/pass7e4/bundle/` copies were used exclusively. |
 | SR-19 | `pass7c4_p1_core_object_smoke.rb:2` | `NOT_APPLICABLE` | Header comment still says `Runtime target for this run: MRI Ruby 3.3.8`; cosmetic only, test code itself is version-agnostic. |
+
+## Remediation Status (Post-Execution)
+
+The canonical `evaluation/pass7e4/bundle/` was updated after this review; final execution evidence is in `final_pass7e4_results/` and `final_pass7e4_repro_check/`.
+
+- **Resolved and verified in final matrix:** SR-03 (runner clears caller Ruby/gem environment and isolates target `PATH`), SR-06 (tools resolved via target `RbConfig::CONFIG['bindir']`), SR-07 (active `rake`/`minitest` versions used), SR-08 (explicit skip when core `ri` docs are absent), SR-10 (boolean presence checks for optional tools), SR-11 (`json` major-version guard for `create_additions`), SR-12 (hash padding forces full-hash table lookup), SR-14 (Ruby 4.1.0 branch executed and passed in final matrix).
+- **Remaining known limitations or accepted risks:** SR-04 (no per-suite timeout), SR-05 (runner `summary.json` omits detailed per-suite counts; `runtime_results.csv` supplies them), SR-09 and SR-19 (cosmetic historical comments), SR-13 (expected deprecation warning on Ruby 4.0.10), SR-18 (historical supplemental copy differs; canonical bundle used exclusively).
+- **No-action confirmed findings:** SR-01, SR-02, SR-15, SR-16, SR-17 remain as documented.
 
 ## Classification of Assertions
 

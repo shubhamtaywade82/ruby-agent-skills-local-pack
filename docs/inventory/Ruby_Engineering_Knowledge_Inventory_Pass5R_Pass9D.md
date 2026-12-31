@@ -1,5 +1,7 @@
 # Ruby Engineering Knowledge Inventory — Working Master
 
+> **Post-Pass-9D status addendum (2027-01-01):** This document is the cumulative snapshot compiled through Pass 9D; statements below that the Ruby 4.0.10/4.1.0 matrix has not been executed reflect that snapshot. Pass 7E4 subsequently executed the six-suite local matrix on both runtimes with a conditional G3 decision; see the addendum at the end of this document and `evaluation/pass7e4/report/`. G1, G2 and G4 remain open, and the 28 skills remain draft.
+
 ## Cumulative source extraction from the uploaded Ruby reference corpus
 
 **Purpose:** Build a source-traceable, deduplicated inventory of Ruby-language, code-quality, object-design, testing, algorithmic, performance, and professional-engineering knowledge from the uploaded PDFs. This is a working document; source-by-source extraction, semantic deduplication, and technical validation are completed incrementally.
@@ -30944,3 +30946,12 @@ A standard-library Python validator checks required result fields, allowed statu
 Run official `skills-ref validate`, Pass 9A activation, Pass 9B coding/routing/adversarial cases, the exact Ruby 4.0.10/4.1.0 matrix, score and adjudicate, preserve transcripts/diffs/logs, then return the result bundle.
 
 G3 runtime certification and G4 agent acceptance remain open until actual results are reviewed.
+
+# 176. Post-Pass-9D status addendum — Pass 7E4 local runtime certification
+
+**Added:** 2027-01-01 (repository restructure). This addendum updates the Pass 9D snapshot above without rewriting its historical statements.
+
+- **Pass 7E4 execution:** Six deterministic Ruby runtime suites were executed locally on MRI Ruby `4.0.10` and `4.1.0` (Linux x86_64, WSL2 Ubuntu 22.04.5 LTS). Evidence and the conditional decision are in `evaluation/pass7e4/report/`; the canonical bundle is `evaluation/pass7e4/bundle/`.
+- **Decision:** `CONDITIONALLY_CERTIFIED_WITH_EXPLICIT_RESTRICTIONS` — the final normative matrix passed 12/12 × 2 consecutive runs (185 runs / 416 assertions / 0 failures / 0 errors / 1 explicit `ri` skip per runtime). Remaining restrictions include the explicit `ri` skip, open consuming-application security residuals, excluded platforms/runtimes, and pending independent human/external review.
+- **Gate snapshot:** G1 Source Complete remains open; G2 Knowledge Complete remains in draft/final adjudication; G3 has conditional local runtime evidence but not unconditional sign-off; G4 Agent Ready remains open (Pass 9A/9B/9C/9D run plan: 244 rows, all `NOT_RUN`).
+- **Skills:** All 28 Pass 8B skills remain `DRAFT_NOT_TECHNICALLY_CERTIFIED`; official `skills-ref` validation and Pass 9 agent-harness evaluation remain pending.

@@ -1,0 +1,7 @@
+# Local tool and runtime state
+.ruby-lsp/
+.ai-kit/reports/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pass9d-results/
