@@ -1,0 +1,9 @@
+Run options: --seed 55196
+
+# Running:
+
+................................
+
+Finished in 0.116228s, 275.3204 runs/s, 679.6971 assertions/s.
+
+32 runs, 79 assertions, 0 failures, 0 errors, 0 skips

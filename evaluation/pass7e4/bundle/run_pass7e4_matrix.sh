@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# Pass 7E4: local G3 acceptance runner.
+# Run this on the user's machine after provisioning exact MRI Ruby targets.
+set -uo pipefail
+
+HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+OUT="${PASS7E4_OUTPUT_DIR:-$HERE/pass7e4_results}"
+mkdir -p "$OUT"
+CSV="$OUT/runtime_results.csv"
+SUMMARY="$OUT/summary.txt"
+JSON="$OUT/summary.json"
+
+printf 'runtime,suite,status,exit_code,version,log\n' > "$CSV"
+: > "$SUMMARY"
+
+SUITES=(
+  "pass7c3_p0_security_runtime_smoke.rb"
+  "pass7c4_p1_core_object_smoke.rb"
+  "pass7c5_p1_call_data_io_runtime_smoke.rb"
+  "pass7c6_quality_tooling_smoke.rb"
+  "pass7e2_g3_contract_suite.rb"
+  "pass7e3_security_production_smoke.rb"
+)
+
+resolve_binary() {
+  local requested="$1"
+  if [[ "$requested" == */* ]]; then
+    [[ -x "$requested" ]] && { printf '%s' "$requested"; return 0; }
+    return 1
+  fi
+  command -v "$requested" 2>/dev/null
+}
+
+overall_fail=0
+overall_blocked=0
+total_suites=0
+passed_suites=0
+failed_suites=0
+blocked_suites=0
+
+run_runtime() {
+  local target="$1" requested="$2" binary version suite log status rc
+  if ! binary="$(resolve_binary "$requested")"; then
+    printf '%s: BLOCKED — executable not found: %s\n' "$target" "$requested" | tee -a "$SUMMARY"
+    for suite in "${SUITES[@]}"; do
+      log="$OUT/${target}_$(basename "${suite%.rb}").log"
+      printf 'BLOCKED: runtime executable unavailable\n' > "$log"
+      printf '%s,%s,BLOCKED,,,%s\n' "$target" "$suite" "$log" >> "$CSV"
+      blocked_suites=$((blocked_suites + 1))
+      total_suites=$((total_suites + 1))
+    done
+    overall_blocked=1
+    return
+  fi
+
+  version="$("$binary" -e 'print RUBY_VERSION' 2>/dev/null || true)"
+  if [[ "$version" != "$target" ]]; then
+    printf '%s: FAIL — expected exact %s, got %s\n' "$target" "$target" "${version:-UNKNOWN}" | tee -a "$SUMMARY"
+    for suite in "${SUITES[@]}"; do
+      log="$OUT/${target}_$(basename "${suite%.rb}").log"
+      printf 'FAIL: exact runtime mismatch; expected %s, observed %s\n' "$target" "${version:-UNKNOWN}" > "$log"
+      printf '%s,%s,FAIL,VERSION_MISMATCH,%s,%s\n' "$target" "$suite" "${version:-UNKNOWN}" "$log" >> "$CSV"
+      failed_suites=$((failed_suites + 1))
+      total_suites=$((total_suites + 1))
+    done
+    overall_fail=1
+    return
+  fi
+
+  local bindir
+  bindir="$(dirname -- "$binary")"
+  printf '%s: runtime detected (%s)\n' "$target" "$version" | tee -a "$SUMMARY"
+  for suite in "${SUITES[@]}"; do
+    log="$OUT/${target}_$(basename "${suite%.rb}").log"
+    total_suites=$((total_suites + 1))
+    # Clear caller Ruby/gem env so target interpreter and its bundled gems are isolated.
+    if env -u GEM_HOME -u GEM_PATH -u MY_RUBY_HOME -u RUBY_VERSION -u IRBRC \
+        PATH="$bindir:/usr/local/bin:/usr/bin:/bin" \
+        PASS7E2_EXPECTED_VERSION="$target" \
+        "$binary" "$HERE/$suite" >"$log" 2>&1; then
+      status="PASS"; rc=0
+      passed_suites=$((passed_suites + 1))
+    else
+      rc=$?
+      status="FAIL"
+      failed_suites=$((failed_suites + 1))
+      overall_fail=1
+    fi
+    printf '%s,%s,%s,%s,%s,%s\n' "$target" "$suite" "$status" "$rc" "$version" "$log" >> "$CSV"
+    printf '  %-48s %s (exit %s)\n' "$suite" "$status" "$rc" | tee -a "$SUMMARY"
+  done
+}
+
+RUBY_4010_BIN="${RUBY_4010_BIN:-ruby-4.0.10}"
+RUBY_410_BIN="${RUBY_410_BIN:-ruby-4.1.0}"
+
+run_runtime "4.0.10" "$RUBY_4010_BIN"
+run_runtime "4.1.0" "$RUBY_410_BIN"
+
+{
+  echo
+  echo "Suite totals: total=$total_suites pass=$passed_suites fail=$failed_suites blocked=$blocked_suites"
+  if [[ "$overall_fail" -ne 0 ]]; then
+    echo "G3_MATRIX=FAIL"
+  elif [[ "$overall_blocked" -ne 0 ]]; then
+    echo "G3_MATRIX=BLOCKED"
+  else
+    echo "G3_MATRIX=RUNTIME_SUITE_PASS_REQUIRES_REVIEW"
+  fi
+} | tee -a "$SUMMARY"
+
+python3 - "$CSV" "$JSON" "$SUMMARY" <<'PY'
+import csv, json, sys
+csv_path, json_path, summary_path = sys.argv[1:]
+with open(csv_path, newline='', encoding='utf-8') as f:
+    rows = list(csv.DictReader(f))
+counts = {}
+for row in rows:
+    counts[row['status']] = counts.get(row['status'], 0) + 1
+payload = {
+    "runner": "Pass 7E4",
+    "results_csv": csv_path,
+    "summary_txt": summary_path,
+    "counts_by_status": counts,
+    "certification_claim": False,
+    "note": "Passing test suites are necessary but not sufficient for G3; security residuals and evidence review remain."
+}
+with open(json_path, "w", encoding="utf-8") as f:
+    json.dump(payload, f, indent=2)
+    f.write("\n")
+PY
+
+if [[ "$overall_fail" -ne 0 ]]; then exit 1; fi
+if [[ "$overall_blocked" -ne 0 ]]; then exit 2; fi
+exit 0
