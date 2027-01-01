@@ -2,19 +2,19 @@
 
 - **Date:** 2027-01-01 (IST) / 2026-12-31 (UTC)
 - **Repository:** `shubhamtaywade82/ruby-agent-skills-local-pack`
-- **Base commit SHA (`HEAD` / `origin/main`):** `64fe480acea4f93fde7747fb0be02cc68d02c056` (parent: `6ff7eebf8de88026720af37bb8411fdac2c56554`)
-- **Pass 10B working-tree state:** Local changes reconciled and staged (14 modified/added files relative to `HEAD`, plus this review report; **no commit or push performed** without explicit maintainer authorization)
-- **Decision:** **`CONDITIONAL PASS`** (hardening complete locally; push, CI run on the Pass 10B commit, and independent human/external G3 sign-off remain pending)
+- **Base commit SHA:** `64fe480acea4f93fde7747fb0be02cc68d02c056` (parent: `6ff7eebf8de88026720af37bb8411fdac2c56554`)
+- **Pass 10B implementation commit SHA:** `05066613bc85394be0ff6ce31fe241167d8d9540` (pushed to `origin/main`; this review record is refreshed in a documentation-only follow-up commit after CI confirmation)
+- **Decision:** **`CONDITIONAL PASS`** (Pass 10B hardening committed, pushed, and CI-verified; overall certification remains conditional because G3 is `CONDITIONALLY_CERTIFIED_WITH_EXPLICIT_RESTRICTIONS`, independent human/external G3 sign-off is pending, G1/G2/G4 remain open, and low-severity deferred limitations remain)
 
 ---
 
 ## 1. Decision Summary
 
-All requested Pass 10B technical hardening tasks are implemented and verified locally, and no raw historical Pass 7E4 logs were altered. The decision is **`CONDITIONAL PASS`** rather than unconditional `PASS` because:
+All requested Pass 10B technical hardening tasks are implemented, verified, committed, pushed, and CI-verified, and no raw historical Pass 7E4 logs were altered. The decision is **`CONDITIONAL PASS`** rather than unconditional `PASS` because:
 
-1. **No commit/push has occurred yet:** Per restrictions, Pass 10B changes remain local and uncommitted, so GitHub Actions has **not** yet run on a Pass 10B commit SHA.
-2. **Pass 10B changes are staged but not committed:** The earlier mixed staged/unstaged index (which still contained 6 untracked `.remember/` entries in `SHA256SUMS` and a non-executable runner mode) has been reconciled. All Pass 10B edits, the regenerated manifests, `PASS10B_FINAL_REVIEW.md`, and runner mode `100755` are staged together for an atomic commit once authorized.
-3. **Separate certification gates remain open:** G1, G2, and G4 remain open, G3 remains `CONDITIONALLY_CERTIFIED_WITH_EXPLICIT_RESTRICTIONS`, and independent human/external G3 review sign-off remains `PENDING`.
+1. **Separate certification gates remain open:** G1, G2, and G4 remain open, G3 remains `CONDITIONALLY_CERTIFIED_WITH_EXPLICIT_RESTRICTIONS`, and independent human/external G3 review sign-off remains `PENDING`.
+2. **Pass 10B hardening is complete and CI-green:** Commit `05066613bc85394be0ff6ce31fe241167d8d9540` was pushed to `origin/main`; GitHub Actions `Verify` run `53086297609` succeeded. The earlier mixed staged/unstaged index (which had contained 6 untracked `.remember/` entries in `SHA256SUMS` and a non-executable runner mode) was reconciled before commit; all Pass 10B changes, regenerated manifests, this review record, and runner mode `100755` were committed together.
+3. **Low-severity deferred limitations remain documented:** additional runner environment-variable clearing/tests, broader Markdown parser coverage, and historical supplemental-guide/input-manifest wording are recorded in Section 8 and do not affect the verified Pass 10B checks.
 
 ---
 
@@ -31,27 +31,27 @@ Verified locally against the working tree and Git index (read-only; no local kit
 
 ---
 
-## 3. Changed-File Inventory (Relative to `HEAD = 64fe480`)
+## 3. Changed-File Inventory (Relative to Base `64fe480`; Commit `0506661`)
 
-| File | Status vs `HEAD` | Purpose |
+| File | Status vs base | Purpose |
 |---|---|---|
-| [PASS10B_FINAL_REVIEW.md](PASS10B_FINAL_REVIEW.md) | New (unstaged) | This Pass 10B review report and decision record |
-| [README.md](README.md) | Modified (staged + unstaged) | Documents new `verify.sh` / `verify_repo.py` checks, hardened runner contract, and `.remember` exclusion in `SHA256SUMS` generation |
-| [SHA256SUMS](SHA256SUMS) | Modified (staged + unstaged) | Regenerated after report checksums; removes 6 stale staged `.remember/` entries and covers Pass 10B additions including this report |
-| [Ruby_Engineering_Knowledge_Inventory_Pass5R_Pass9D.md](docs/inventory/Ruby_Engineering_Knowledge_Inventory_Pass5R_Pass9D.md) | Modified (staged) | Preserves Section 175.4 verbatim as historical Pass 9D snapshot; adds Pass 10B superseding status note under Section 176 citing `SEC-02`–`SEC-09` and open G1/G2/G4 work |
-| [PASS7E4_LOCAL_EXECUTION_GUIDE.md](evaluation/pass7e4/bundle/PASS7E4_LOCAL_EXECUTION_GUIDE.md) | Modified (staged) | Requires explicit `PASS7E4_OUTPUT_DIR` (`64`/`73` exit contract) and replaces `pass7e4_results/` return references |
-| [pass7e4_local_execution_todo.csv](evaluation/pass7e4/bundle/pass7e4_local_execution_todo.csv) | Modified (staged) | Updates `LOCAL-004` and `LOCAL-008` to require explicit `PASS7E4_OUTPUT_DIR` (CRLF preserved, template `NOT_RUN` status preserved) |
-| [pass7e4_package_manifest.csv](evaluation/pass7e4/bundle/pass7e4_package_manifest.csv) | Modified (staged + unstaged) | Updates byte sizes/SHA-256 for the 3 modified bundle files (`PASS7E4_LOCAL_EXECUTION_GUIDE.md`, `pass7e4_local_execution_todo.csv`, `run_pass7e4_matrix.sh`); normalizes `CRCRLF` → `LF`; 18/18 entries verified |
-| [run_pass7e4_matrix.sh](evaluation/pass7e4/bundle/run_pass7e4_matrix.sh) | Modified (staged + unstaged + `0755`) | Removes implicit default dir; exits `64` if `PASS7E4_OUTPUT_DIR` is unset/empty/whitespace-only; strips trailing slashes before `-L` symlink check; exits `73` on symlink, non-directory, unreadable, non-empty (incl. dotfiles), or `mkdir -p` failure; marked executable (`0755`) |
-| [evaluation/pass7e4/report/README.md](evaluation/pass7e4/report/README.md) | Modified (staged + unstaged) | Updates output-directory hardening warning and fixes stale `17/17` → `18/18` bundle manifest count |
-| [evaluation/pass7e4/report/SHA256SUMS](evaluation/pass7e4/report/SHA256SUMS) | Modified (staged + unstaged) | Regenerated before root `SHA256SUMS`; only `./README.md` hash changed (all 218 other entries unchanged) |
-| [test_run_pass7e4_matrix.py](evaluation/pass7e4/tests/test_run_pass7e4_matrix.py) | New (staged + unstaged) | 9 unit/regression tests for missing/empty/whitespace `PASS7E4_OUTPUT_DIR` (64), fresh nested & precreated empty execution, non-empty + hidden-dotfile preservation (73), symlink, trailing-slash symlink, and non-directory target (73) |
-| [test_verify_repo.py](scripts/tests/test_verify_repo.py) | New (staged) | 23 unit tests covering all 5 `verify_repo.py` checks (positive, negative, and local-state-preservation cases) |
-| [update_checksums.py](scripts/update_checksums.py) | Modified (unstaged) | Adds `.remember` to `EXCLUDED_DIRS` so local memory logs never enter root `SHA256SUMS` |
-| [verify.sh](scripts/verify.sh) | Modified (staged) | Invokes the 5 `scripts/verify_repo.py` checks plus Pass 7E4 runner tests and verification-helper tests |
-| [verify_repo.py](scripts/verify_repo.py) | New (staged) | Implements `canonical-ids`, `markdown-links`, `license`, `runner-safety`, and `tracked-kit-reports` |
+| [PASS10B_FINAL_REVIEW.md](PASS10B_FINAL_REVIEW.md) | New in `0506661`; refreshed after CI in follow-up review commit | This Pass 10B review report and decision record |
+| [README.md](README.md) | Modified in `0506661` | Documents new `verify.sh` / `verify_repo.py` checks, hardened runner contract, and `.remember` exclusion in `SHA256SUMS` generation |
+| [SHA256SUMS](SHA256SUMS) | Modified in `0506661`; refreshed in follow-up review commit | Regenerated after report checksums; removes 6 stale `.remember/` entries and covers Pass 10B additions including this report |
+| [Ruby_Engineering_Knowledge_Inventory_Pass5R_Pass9D.md](docs/inventory/Ruby_Engineering_Knowledge_Inventory_Pass5R_Pass9D.md) | Modified in `0506661` | Preserves Section 175.4 verbatim as historical Pass 9D snapshot; adds Pass 10B superseding status note under Section 176 citing `SEC-02`–`SEC-09` and open G1/G2/G4 work |
+| [PASS7E4_LOCAL_EXECUTION_GUIDE.md](evaluation/pass7e4/bundle/PASS7E4_LOCAL_EXECUTION_GUIDE.md) | Modified in `0506661` | Requires explicit `PASS7E4_OUTPUT_DIR` (`64`/`73` exit contract) and replaces `pass7e4_results/` return references |
+| [pass7e4_local_execution_todo.csv](evaluation/pass7e4/bundle/pass7e4_local_execution_todo.csv) | Modified in `0506661` | Updates `LOCAL-004` and `LOCAL-008` to require explicit `PASS7E4_OUTPUT_DIR` (CRLF preserved, template `NOT_RUN` status preserved) |
+| [pass7e4_package_manifest.csv](evaluation/pass7e4/bundle/pass7e4_package_manifest.csv) | Modified in `0506661` | Updates byte sizes/SHA-256 for the 3 modified bundle files (`PASS7E4_LOCAL_EXECUTION_GUIDE.md`, `pass7e4_local_execution_todo.csv`, `run_pass7e4_matrix.sh`); normalizes `CRCRLF` → `LF`; 18/18 entries verified |
+| [run_pass7e4_matrix.sh](evaluation/pass7e4/bundle/run_pass7e4_matrix.sh) | Modified in `0506661`; mode `100755` | Removes implicit default dir; exits `64` if `PASS7E4_OUTPUT_DIR` is unset/empty/whitespace-only; strips trailing slashes before `-L` symlink check; exits `73` on symlink, non-directory, unreadable, non-empty (incl. dotfiles), or `mkdir -p` failure; executable (`0755`) |
+| [evaluation/pass7e4/report/README.md](evaluation/pass7e4/report/README.md) | Modified in `0506661` | Updates output-directory hardening warning and fixes stale `17/17` → `18/18` bundle manifest count |
+| [evaluation/pass7e4/report/SHA256SUMS](evaluation/pass7e4/report/SHA256SUMS) | Modified in `0506661` | Regenerated before root `SHA256SUMS`; only `./README.md` hash changed (all 218 other entries unchanged) |
+| [test_run_pass7e4_matrix.py](evaluation/pass7e4/tests/test_run_pass7e4_matrix.py) | Added in `0506661` | 9 unit/regression tests for missing/empty/whitespace `PASS7E4_OUTPUT_DIR` (64), fresh nested & precreated empty execution, non-empty + hidden-dotfile preservation (73), symlink, trailing-slash symlink, and non-directory target (73) |
+| [test_verify_repo.py](scripts/tests/test_verify_repo.py) | Added in `0506661` | 23 unit tests covering all 5 `verify_repo.py` checks (positive, negative, and local-state-preservation cases) |
+| [update_checksums.py](scripts/update_checksums.py) | Modified in `0506661` | Adds `.remember` to `EXCLUDED_DIRS` so local memory logs never enter root `SHA256SUMS` |
+| [verify.sh](scripts/verify.sh) | Modified in `0506661` | Invokes the 5 `scripts/verify_repo.py` checks plus Pass 7E4 runner tests and verification-helper tests |
+| [verify_repo.py](scripts/verify_repo.py) | Added in `0506661` | Implements `canonical-ids`, `markdown-links`, `license`, `runner-safety`, and `tracked-kit-reports` |
 
-**Raw historical Pass 7E4 evidence check:** `git diff HEAD --name-only -- evaluation/pass7e4/report/` contains **only** `README.md` and `SHA256SUMS`. Zero raw logs, CSVs, JSONs, or historical decision files were modified.
+**Raw historical Pass 7E4 evidence check:** `git diff 64fe480..0506661 --name-only -- evaluation/pass7e4/report/` contains **only** `README.md` and `SHA256SUMS`. Zero raw logs, CSVs, JSONs, or historical decision files were modified. The follow-up review commit updates only this file and root `SHA256SUMS`.
 
 ---
 
@@ -89,18 +89,23 @@ Regenerated in the documented order:
 1. `evaluation/pass7e4/bundle/pass7e4_package_manifest.csv` (18 entries; updated for modified bundle files only; 15 other bundle files byte-identical).
 2. `evaluation/pass7e4/report/SHA256SUMS` (219 entries; generated first by `python3 scripts/update_checksums.py`).
 3. Root `SHA256SUMS` (generated second by `python3 scripts/update_checksums.py`; covers all repository files except itself and excluded local/generated directories, including this report).
-4. Verified with `bash scripts/verify.sh` (exit `0`).
+4. Verified with `bash scripts/verify.sh` (exit `0`); after CI confirmation, the same report-then-root regeneration was repeated for this review refresh and re-verified.
 
 ---
 
 ## 6. GitHub Actions CI Status
 
-- **Latest verified CI run (base commit `64fe480acea4f93fde7747fb0be02cc68d02c056`):**
-  - Workflow: `Verify` (Run #1, `push` event on `main`)
+- **Pass 10B implementation commit `05066613bc85394be0ff6ce31fe241167d8d9540`:**
+  - Workflow: `Verify` (run `53086297609`, `push` event on `main`)
+  - Status / conclusion: `completed` / **`success`** (verify job completed in 6s)
+  - Timestamp: `2027-01-01T04:07:17Z`
+  - URL: <https://github.com/shubhamtaywade82/ruby-agent-skills-local-pack/actions/runs/53086297609>
+- **Base commit `64fe480acea4f93fde7747fb0be02cc68d02c056` (previous run):**
+  - Workflow: `Verify` (run `53035667931`, `push` event on `main`)
   - Status / conclusion: `completed` / **`success`**
   - Timestamp: `2026-12-31T20:45:43Z` (elapsed `10s`)
   - URL: <https://github.com/shubhamtaywade82/ruby-agent-skills-local-pack/actions/runs/53035667931>
-- **Pass 10B CI run:** **NOT YET RUN** (changes are local and uncommitted; no push authorized yet). Re-verify CI after the maintainer approves committing and pushing Pass 10B.
+- A documentation-only follow-up commit refreshing this review record and root checksums is pushed after CI confirmation and is independently covered by the same `Verify` workflow.
 
 ---
 
@@ -113,7 +118,7 @@ Two independent read-only AI audits were performed (one mid-implementation audit
 - **Verdict:** **`APPROVE WITH FINDINGS`** — all Pass 10B requirements verified; `bash scripts/verify.sh` exited `0`.
 - **Confirmed:** runner exits `64` on unset/empty/whitespace `PASS7E4_OUTPUT_DIR` and `73` on symlink/trailing-slash-symlink/non-directory/non-empty destinations without touching existing evidence; bundle manifest 18/18, report checksums 219/219, root checksums 619/619 exact; only `README.md` and `SHA256SUMS` changed under `evaluation/pass7e4/report/`; 47 canonical IDs match; 77 relative Markdown links across 124 files resolve; MIT `LICENSE` present; no tracked `.ai-kit/reports/` files while local state is preserved; Section 175.4 unchanged verbatim with superseding note under Section 176; no existing tests weakened and no raw evidence or kit state modified.
 - **Findings:**
-  - **High (commit hygiene):** mixed staged/unstaged index and untracked `PASS10B_FINAL_REVIEW.md` included in root `SHA256SUMS`; must stage all changes (including runner `100755` mode) together before committing. **Disposition: reconciled by staging the complete Pass 10B change set together.**
+  - **High (commit hygiene):** mixed staged/unstaged index and untracked `PASS10B_FINAL_REVIEW.md` included in root `SHA256SUMS`; must stage all changes (including runner `100755` mode) together before committing. **Disposition: reconciled before commit; all 15 Pass 10B files were staged together and committed in `0506661`.**
   - **Low:** historical supplemental guide/prompt still show pre-hardening invocation without `PASS7E4_OUTPUT_DIR`; retained as historical artifacts, with `supplemental/README.md` directing readers to `../bundle/` and `../report/`. **Disposition: documented; not executed.**
   - **Low:** raw historical `evaluation/pass7e4/report/input_manifest.csv:20` records the old runner hash (`4240` bytes / `ab17bc…`) versus current canonical manifest (`5791` bytes / `e8805c…`). **Disposition: preserved historical evidence; current manifest verified.**
   - **Low:** runner clears `GEM_HOME`, `GEM_PATH`, `MY_RUBY_HOME`, `RUBY_VERSION`, `IRBRC` but not `RUBYOPT`, `RUBYLIB`, `BUNDLE_GEMFILE`, `BUNDLE_PATH`, `BUNDLER_VERSION`; `verify_repo.py` Markdown check uses lightweight regex and does not parse reference-style links, HTML `href`/`src`, or mismatched nested fences. **Disposition: deferred and documented in Remaining Limitations.**
@@ -152,5 +157,5 @@ Two independent read-only AI audits were performed (one mid-implementation audit
    - Consider adding `.remember/` directly to root `.gitignore` (currently covered by `.remember/.gitignore` with `*`).
    - `run_pass7e4_matrix.sh` could additionally unset `RUBYOPT`/`RUBYLIB`/`BUNDLE_*` in a future pass and gain tests for dangling symlinks, `BLOCKED` (exit `2`), and `VERSION_MISMATCH` (exit `1`).
    - `scripts/verify_repo.py` and `scripts/tests/test_verify_repo.py` exceed the 300-line file / 30-line function soft guideline; `check_markdown_links` does not parse reference-style links or nested fences of differing lengths.
-5. **Authorization required to finish Pass 10B:**
-   - Stage all Pass 10B files cleanly (including unstaged fixes and `run_pass7e4_matrix.sh` executable mode `100755`), commit on explicit maintainer approval, push, and confirm GitHub Actions `Verify` passes on the new commit SHA.
+5. **Authorization and completion status:**
+   - Maintainer authorization was obtained to commit and push Pass 10B. Commit `05066613bc85394be0ff6ce31fe241167d8d9540` was pushed to `origin/main`, GitHub Actions `Verify` run `53086297609` passed, and this review record plus `SHA256SUMS` were refreshed afterward. No further authorization is pending for Pass 10B.
