@@ -48,7 +48,10 @@ Use official Ruby release sources and verify published checksums. Do not use unt
 
 ## Run
 
+`PASS7E4_OUTPUT_DIR` is required. Point it at a new (or empty) directory outside existing evidence; the runner exits with status `64` when it is unset or empty and status `73` when the destination is unsafe or non-empty.
+
 ```bash
+PASS7E4_OUTPUT_DIR="${TMPDIR:-/tmp}/pass7e4-results-$(date -u +%Y%m%dT%H%M%SZ)" \
 RUBY_4010_BIN="$(RBENV_VERSION=4.0.10 rbenv which ruby)" \
 RUBY_410_BIN="$(RBENV_VERSION=4.1.0 rbenv which ruby)" \
 ./run_pass7e4_matrix.sh
@@ -71,8 +74,8 @@ A complete green matrix is necessary but not sufficient for G3. Review security 
 
 Provide:
 
-1. `pass7e4_results/runtime_results.csv`
-2. `pass7e4_results/summary.txt` and `summary.json`
+1. `$PASS7E4_OUTPUT_DIR/runtime_results.csv`
+2. `$PASS7E4_OUTPUT_DIR/summary.txt` and `summary.json`
 3. All per-suite logs
 4. `ruby -v`, `ruby -e 'puts RUBY_PLATFORM'`, OS and architecture
 5. Dependency lockfile digest and consuming repository commit SHA, if applicable

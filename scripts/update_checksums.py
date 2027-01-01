@@ -6,7 +6,15 @@ import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDED_DIRS = {".git", ".ruby-lsp", ".ai-kit", "pass9d-results", "__pycache__", ".pytest_cache"}
+EXCLUDED_DIRS = {
+    ".git",
+    ".ruby-lsp",
+    ".ai-kit",
+    ".remember",
+    "pass9d-results",
+    "__pycache__",
+    ".pytest_cache",
+}
 
 
 def sha256(path: Path) -> str:

@@ -1,11 +1,47 @@
 #!/usr/bin/env bash
 # Pass 7E4: local G3 acceptance runner.
 # Run this on the user's machine after provisioning exact MRI Ruby targets.
+# PASS7E4_OUTPUT_DIR is required and must name a new or empty directory so
+# existing certification evidence cannot be overwritten.
 set -uo pipefail
 
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-OUT="${PASS7E4_OUTPUT_DIR:-$HERE/pass7e4_results}"
-mkdir -p "$OUT"
+
+if [[ -z "${PASS7E4_OUTPUT_DIR:-}" || -z "${PASS7E4_OUTPUT_DIR//[[:space:]]/}" ]]; then
+  printf 'ERROR: PASS7E4_OUTPUT_DIR is required; refusing implicit default output directory.\n' >&2
+  printf 'Usage: PASS7E4_OUTPUT_DIR=/path/to/fresh-or-empty-dir %s\n' "$0" >&2
+  exit 64
+fi
+
+# Strip trailing slashes (except "/") so bash -L checks the symlink itself, not its target.
+OUT="$PASS7E4_OUTPUT_DIR"
+while [[ "$OUT" != "/" && "$OUT" == */ ]]; do
+  OUT="${OUT%/}"
+done
+if [[ -L "$OUT" ]]; then
+  printf 'ERROR: PASS7E4_OUTPUT_DIR must not be a symlink: %s\n' "$OUT" >&2
+  exit 73
+fi
+if [[ -e "$OUT" ]]; then
+  if [[ ! -d "$OUT" ]]; then
+    printf 'ERROR: PASS7E4_OUTPUT_DIR exists and is not a directory: %s\n' "$OUT" >&2
+    exit 73
+  fi
+  if ! first_entry="$(find "$OUT" -mindepth 1 -maxdepth 1 -print -quit)"; then
+    printf 'ERROR: cannot inspect PASS7E4_OUTPUT_DIR: %s\n' "$OUT" >&2
+    exit 73
+  fi
+  if [[ -n "$first_entry" ]]; then
+    printf 'ERROR: PASS7E4_OUTPUT_DIR must be new or empty; refusing to overwrite existing evidence: %s\n' "$OUT" >&2
+    exit 73
+  fi
+else
+  if ! mkdir -p -- "$OUT"; then
+    printf 'ERROR: cannot create PASS7E4_OUTPUT_DIR: %s\n' "$OUT" >&2
+    exit 73
+  fi
+fi
+
 CSV="$OUT/runtime_results.csv"
 SUMMARY="$OUT/summary.txt"
 JSON="$OUT/summary.json"

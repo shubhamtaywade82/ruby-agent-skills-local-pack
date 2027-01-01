@@ -16,7 +16,8 @@ Repository name: `ruby-agent-skills-local-pack` (restructured from `Ruby_Agent_S
 - `docs/guides/` — the five Ruby/Rails guides. They are byte-identical to `samples/agent-kit/docs/guides/`; the sample copy is kept intact so `samples/agent-kit/install.sh` remains self-contained.
 - `docs/inventory/Ruby_Engineering_Knowledge_Inventory_Pass5R_Pass9D.md` — cumulative knowledge inventory through Pass 9D, with a post-Pass-9D Pass 7E4 addendum.
 - `docs/results/RESULTS.md` — agent-kit benchmark results summary.
-- `scripts/verify.sh` — automated verification for checksums, manifests, tests, skills, guides and shell syntax.
+- `scripts/verify.sh` — automated verification for checksums, manifests, tests, canonical IDs, Markdown links, LICENSE, runner output safety, tracked local report state, skills, guides and shell syntax.
+- `scripts/verify_repo.py` — repository invariant checks invoked by `scripts/verify.sh`.
 - `scripts/update_checksums.py` — regenerates the report-local and repository-root SHA-256 manifests.
 - `LICENSE` — MIT license.
 
@@ -52,13 +53,16 @@ Repository name: `ruby-agent-skills-local-pack` (restructured from `Ruby_Agent_S
 │   └── pass7e4/
 │       ├── bundle/
 │       ├── report/
-│       └── supplemental/
+│       ├── supplemental/
+│       └── tests/
 ├── samples/
 │   ├── agent-kit/
 │   └── ruby-rails-architecture-sample/
 ├── scripts/
+│   ├── tests/
 │   ├── update_checksums.py
-│   └── verify.sh
+│   ├── verify.sh
+│   └── verify_repo.py
 └── skills/
     └── ruby-agent-skills-pass8b/
 ```
@@ -71,7 +75,7 @@ Run the complete verification suite from the repository root:
 bash scripts/verify.sh
 ```
 
-It verifies the root and report SHA-256 manifests, the Pass 7E4 bundle manifest, the Pass 9 validator tests, skill manifest/frontmatter consistency, guide duplicate parity, and shell syntax. `.github/workflows/verify.yml` runs the same script in CI.
+It verifies the root and report SHA-256 manifests, the Pass 7E4 bundle manifest, the 47 canonical Ruby IDs against the inventory registry, relative Markdown link targets, `LICENSE`, Pass 7E4 runner output-directory safety, tracked `.ai-kit/reports/` exclusion, Pass 9 and Pass 7E4 regression tests plus verification-helper tests, skill manifest/frontmatter consistency, guide duplicate parity, and shell syntax. `.github/workflows/verify.yml` runs the same script in CI.
 
 Manual counterparts:
 
@@ -87,7 +91,7 @@ After an intentional edit to tracked files, regenerate both manifests from the r
 python3 scripts/update_checksums.py
 ```
 
-The script rewrites `evaluation/pass7e4/report/SHA256SUMS` first, then the root `SHA256SUMS`. The root manifest covers every regular repository file except itself and local tool/generated state directories (`.git`, `.ai-kit`, `.ruby-lsp`, `pass9d-results`, `__pycache__`). The report-local manifest covers every file in `evaluation/pass7e4/report/` except itself.
+The script rewrites `evaluation/pass7e4/report/SHA256SUMS` first, then the root `SHA256SUMS`. The root manifest covers every regular repository file except itself and local tool/generated state directories (`.git`, `.ai-kit`, `.remember`, `.ruby-lsp`, `pass9d-results`, `__pycache__`, `.pytest_cache`). The report-local manifest covers every file in `evaluation/pass7e4/report/` except itself.
 
 Local tool state is ignored by `.gitignore`. If a local log under `.ai-kit/reports/` was previously committed in a clone, untrack it without deleting it with `git rm --cached <path>`.
 
@@ -97,7 +101,7 @@ Validate Pass 9D result JSONL from the repository root:
 python3 evaluation/pass9/validate_pass9d_results.py pass9d-results/*/results.jsonl
 ```
 
-Do not run the Pass 7E4 matrix with `PASS7E4_OUTPUT_DIR` unset or pointed at existing report evidence; see `evaluation/pass7e4/report/README.md`.
+The Pass 7E4 runner requires an explicit, fresh or empty `PASS7E4_OUTPUT_DIR`; it exits `64` when unset/empty and `73` when the destination is unsafe or non-empty, preserving existing evidence. See `evaluation/pass7e4/report/README.md`.
 
 ## Gate status and scope
 

@@ -38,8 +38,29 @@ for row in rows:
 print(f"{len(rows)} bundle entries verified")
 PY
 
+echo "==> Canonical Ruby ID registry"
+python3 scripts/verify_repo.py canonical-ids
+
+echo "==> LICENSE presence"
+python3 scripts/verify_repo.py license
+
+echo "==> Relative Markdown link targets"
+python3 scripts/verify_repo.py markdown-links
+
+echo "==> Pass 7E4 runner output-directory safety"
+python3 scripts/verify_repo.py runner-safety
+
+echo "==> No tracked local report state"
+python3 scripts/verify_repo.py tracked-kit-reports
+
 echo "==> Pass 9 validator tests"
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evaluation/pass9/tests
+
+echo "==> Pass 7E4 runner tests"
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evaluation/pass7e4/tests
+
+echo "==> Verification helper tests"
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests
 
 echo "==> Skills and guide parity"
 python3 - <<'PY'
