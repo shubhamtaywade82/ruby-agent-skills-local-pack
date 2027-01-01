@@ -1,0 +1,11 @@
+Run options: --seed 3833
+
+# Running:
+
+...........S..
+
+Finished in 2.078119s, 6.7369 runs/s, 27.4287 assertions/s.
+
+14 runs, 57 assertions, 0 failures, 0 errors, 1 skips
+
+You have skipped tests. Run with --verbose for details.

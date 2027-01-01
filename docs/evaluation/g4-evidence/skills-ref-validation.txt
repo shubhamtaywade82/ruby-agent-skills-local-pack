@@ -1,0 +1,115 @@
+skills-ref version: 0.1.5
+skill count: 28
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-blocks-procs-and-methods
+exit_code=0
+Valid skill: skills/ruby/ruby-blocks-procs-and-methods
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-classes-and-encapsulation
+exit_code=0
+Valid skill: skills/ruby/ruby-classes-and-encapsulation
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-collections-and-ranges
+exit_code=0
+Valid skill: skills/ruby/ruby-collections-and-ranges
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-composition-and-duck-typing
+exit_code=0
+Valid skill: skills/ruby/ruby-composition-and-duck-typing
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-date-time-and-timezones
+exit_code=0
+Valid skill: skills/ruby/ruby-date-time-and-timezones
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-diagnostics-and-concurrency
+exit_code=0
+Valid skill: skills/ruby/ruby-diagnostics-and-concurrency
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-documentation-and-maintainability
+exit_code=0
+Valid skill: skills/ruby/ruby-documentation-and-maintainability
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-enumerable-and-enumerator
+exit_code=0
+Valid skill: skills/ruby/ruby-enumerable-and-enumerator
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-equality-and-hash-contracts
+exit_code=0
+Valid skill: skills/ruby/ruby-equality-and-hash-contracts
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-exceptions-and-resource-cleanup
+exit_code=0
+Valid skill: skills/ruby/ruby-exceptions-and-resource-cleanup
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-execution-and-method-contracts
+exit_code=0
+Valid skill: skills/ruby/ruby-execution-and-method-contracts
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-feature-loading
+exit_code=0
+Valid skill: skills/ruby/ruby-feature-loading
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-inheritance-and-module-lookup
+exit_code=0
+Valid skill: skills/ruby/ruby-inheritance-and-module-lookup
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-io-and-filesystem-safety
+exit_code=0
+Valid skill: skills/ruby/ruby-io-and-filesystem-safety
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-iteration-and-block-control
+exit_code=0
+Valid skill: skills/ruby/ruby-iteration-and-block-control
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-metaprogramming-and-introspection
+exit_code=0
+Valid skill: skills/ruby/ruby-metaprogramming-and-introspection
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-mutation-and-object-ownership
+exit_code=0
+Valid skill: skills/ruby/ruby-mutation-and-object-ownership
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-performance-and-benchmarking
+exit_code=0
+Valid skill: skills/ruby/ruby-performance-and-benchmarking
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-predicates-and-branching
+exit_code=0
+Valid skill: skills/ruby/ruby-predicates-and-branching
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-regexp-and-text-processing
+exit_code=0
+Valid skill: skills/ruby/ruby-regexp-and-text-processing
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-safe-subprocesses
+exit_code=0
+Valid skill: skills/ruby/ruby-safe-subprocesses
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-scope-identifiers-and-self
+exit_code=0
+Valid skill: skills/ruby/ruby-scope-identifiers-and-self
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-singleton-behavior
+exit_code=0
+Valid skill: skills/ruby/ruby-singleton-behavior
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-strings-and-unicode
+exit_code=0
+Valid skill: skills/ruby/ruby-strings-and-unicode
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-test-design-and-tdd
+exit_code=0
+Valid skill: skills/ruby/ruby-test-design-and-tdd
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-tooling-and-runtime-configuration
+exit_code=0
+Valid skill: skills/ruby/ruby-tooling-and-runtime-configuration
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-values-and-conversion
+exit_code=0
+Valid skill: skills/ruby/ruby-values-and-conversion
+
+$ npx --yes skills-ref@0.1.5 validate skills/ruby/ruby-visibility-and-public-api
+exit_code=0
+Valid skill: skills/ruby/ruby-visibility-and-public-api
+

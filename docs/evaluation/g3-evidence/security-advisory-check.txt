@@ -1,0 +1,7 @@
+Authoritative advisory check (2027-01-01)
+URL: https://www.ruby-lang.org/en/news/2026/11/18/ruby-4-0-10-released/
+HTTP status: 200
+Page references: Ruby 4.0.10 release, 3.4.13, 3.3.14, Regexp and String case-conversion vulnerabilities.
+Repository inventory also records the 2026-11-18 advisory and patched releases 4.0.10, 3.4.13, 3.3.14.
+Target runtimes installed and exercised for current G3 evidence: MRI Ruby 4.0.10 and MRI Ruby 4.1.0 on Linux x86_64 (WSL2).
+MRI Ruby 3.3.8 remains excluded from the production/security baseline. No exploit PoCs were executed.

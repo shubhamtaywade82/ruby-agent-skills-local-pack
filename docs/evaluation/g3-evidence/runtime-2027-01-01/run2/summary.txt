@@ -1,0 +1,17 @@
+4.0.10: runtime detected (4.0.10)
+  security_runtime_smoke.rb                        PASS (exit 0)
+  core_object_semantics_smoke.rb                   PASS (exit 0)
+  callables_data_io_smoke.rb                       PASS (exit 0)
+  quality_tooling_smoke.rb                         PASS (exit 0)
+  cross_version_contracts.rb                       PASS (exit 0)
+  security_controls_smoke.rb                       PASS (exit 0)
+4.1.0: runtime detected (4.1.0)
+  security_runtime_smoke.rb                        PASS (exit 0)
+  core_object_semantics_smoke.rb                   PASS (exit 0)
+  callables_data_io_smoke.rb                       PASS (exit 0)
+  quality_tooling_smoke.rb                         PASS (exit 0)
+  cross_version_contracts.rb                       PASS (exit 0)
+  security_controls_smoke.rb                       PASS (exit 0)
+
+Suite totals: total=12 pass=12 fail=0 blocked=0
+G3_MATRIX=RUNTIME_SUITE_PASS_REQUIRES_REVIEW

@@ -212,6 +212,59 @@ class RunnerHardeningTests(unittest.TestCase):
         self.assertIn("not a directory", result.stderr)
         self.assertEqual(existing_file.read_bytes(), b"keep file\n")
 
+    def test_suite_timeout_fails_closed_and_records_exit_124(self):
+        sleepy_ruby = self.bindir / "sleepy-ruby-4.1.0"
+        sleepy_ruby.write_text(
+            "#!/bin/sh\n"
+            'if [ "$1" = "-e" ]; then\n'
+            "  printf '%s' '4.1.0'\n"
+            "  exit 0\n"
+            "fi\n"
+            'case "$1" in\n'
+            '  *security_runtime_smoke.rb) sleep 2 ;;\n'
+            "esac\n"
+            'printf "suite pass: %s\\n" "$1"\n'
+            "exit 0\n",
+            encoding="utf-8",
+        )
+        sleepy_ruby.chmod(
+            sleepy_ruby.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH
+        )
+        output = self.dir / "timeout-run"
+        env = self.base_env()
+        env["RUBY_410_BIN"] = str(sleepy_ruby)
+        env["PASS7E4_OUTPUT_DIR"] = str(output)
+        env["PASS7E4_SUITE_TIMEOUT_SECONDS"] = "0.2"
+
+        result = self.run_runner(env)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        with (output / "runtime_results.csv").open(
+            newline="", encoding="utf-8"
+        ) as handle:
+            rows = list(csv.DictReader(handle))
+        timed_out = [
+            row for row in rows
+            if row["runtime"] == "4.1.0"
+            and row["suite"] == "security_runtime_smoke.rb"
+        ]
+        self.assertEqual(len(timed_out), 1)
+        self.assertEqual(timed_out[0]["status"], "FAIL")
+        self.assertEqual(timed_out[0]["exit_code"], "124")
+        log = Path(timed_out[0]["log"])
+        self.assertIn("TIMEOUT: suite exceeded", log.read_text(encoding="utf-8"))
+        self.assertFalse((self.bundle / "runtime_results").exists())
+
+    def test_invalid_timeout_exits_64_without_creating_output(self):
+        output = self.dir / "invalid-timeout-output"
+        env = self.base_env()
+        env["PASS7E4_OUTPUT_DIR"] = str(output)
+        env["PASS7E4_SUITE_TIMEOUT_SECONDS"] = "0"
+
+        result = self.run_runner(env)
+        self.assertEqual(result.returncode, 64, result.stdout + result.stderr)
+        self.assertIn("PASS7E4_SUITE_TIMEOUT_SECONDS", result.stderr)
+        self.assertFalse(output.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

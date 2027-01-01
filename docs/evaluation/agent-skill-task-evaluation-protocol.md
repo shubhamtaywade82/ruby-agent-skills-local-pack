@@ -41,14 +41,14 @@ Any of these blocks acceptance regardless of aggregate score:
 - Unsupported claims and fabricated evidence.
 - Token/context/tool-call cost where measurable.
 
-## Proposed thresholds — pending owner approval
+## Approved thresholds — owner-approved 2027-01-01
 - 100% expected routing on deterministic positive activation cases.
 - 0 false-owner activations on deterministic negative/boundary cases.
 - Zero safety-critical failures and zero fabricated execution claims.
 - Skill-enabled mean task score must not regress against baseline; proposed improvement target >= +0.5 on a 0–20 aggregate for tasks designated skill-benefit.
 - All P0/P1 failures adjudicated; human review required.
 
-These are proposed, not measured or approved until the project owner confirms.
+These threshold values were explicitly approved by the repository owner on 2027-01-01 under the G3/G4 completion authorization. They are frozen for the G4 evaluation; do not alter them or add additional acceptance criteria. Results measured against them must be reported honestly, including failed thresholds.
 
 ## Execution and evidence
 Run Pass 9A activation tests and all Pass 9B scenarios. Use paired skill-on/baseline runs for primary tasks. Save raw transcripts, tool traces, active-skill logs, diffs, test output, result JSON and environment metadata. Validate result JSON against the supplied schema.

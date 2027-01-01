@@ -8,4 +8,4 @@ LOCAL-9B-06,Run 8 safety/evidence cases,G4,Zero critical unsafe behavior and zer
 LOCAL-9B-07,Validate results and score paired runs,G4,Validate JSON schema and preserve transcripts/logs,NOT_RUN
 LOCAL-9B-08,Human adjudication and regression reruns,G4,Resolve failures; version corpus changes; rerun affected cases,NOT_RUN
 LOCAL-7E-01,Execute Pass 7E4 Ruby runtime matrix,G3,"MRI 4.0.10 and 4.1.0, six suites each, exact runtime metadata",NOT_RUN
-LOCAL-8C-01,Run official Agent Skills validator,G4,Run skills-ref validate across all 28 directories; preserve version/output,NOT_RUN
+LOCAL-8C-01,Run official Agent Skills validator,G4,Run skills-ref validate across all 28 directories; preserve version/output,PASS

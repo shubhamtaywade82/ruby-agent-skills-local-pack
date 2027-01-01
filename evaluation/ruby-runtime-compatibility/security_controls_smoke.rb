@@ -15,6 +15,16 @@ require 'thread'
 module Pass7E3
   class RejectedInput < StandardError; end
   class ForbiddenOperation < StandardError; end
+  class OutputLimitExceeded < RejectedInput; end
+
+  class CommandTimeout < RejectedInput
+    attr_reader :pid
+
+    def initialize(pid)
+      @pid = pid
+      super("command timed out and process group was terminated (pid #{pid})")
+    end
+  end
 
   class Dispatcher
     def initialize(handlers)
@@ -87,13 +97,202 @@ module Pass7E3
 
   class TextBoundary
     MAX_BYTES = 1_024
+    MAX_PATTERN_BYTES = 256
 
     def match?(pattern, input)
       value = input.to_s
       raise RejectedInput, 'input exceeds byte limit' if value.bytesize > MAX_BYTES
       raise RejectedInput, 'invalid text encoding' unless value.valid_encoding?
+      raise RejectedInput, 'pattern exceeds byte limit' if pattern.source.bytesize > MAX_PATTERN_BYTES
 
       pattern.match?(value)
+    end
+  end
+
+  # Race-resistant creation fixture: refuses overwrite and symlink targets,
+  # validates the resolved parent directory, and uses O_NOFOLLOW where available.
+  class AtomicFileBoundary
+    def initialize(root)
+      @root = File.realpath(root)
+    end
+
+    def create(relative_path, content = '')
+      path = Pathname.new(relative_path.to_s)
+      raise RejectedInput, 'absolute paths are not accepted' if path.absolute?
+
+      candidate = File.expand_path(path.to_s, @root)
+      raise RejectedInput, 'path escapes configured root' unless inside?(@root, candidate)
+
+      parent = File.dirname(candidate)
+      raise RejectedInput, 'parent escapes configured root' unless inside?(@root, parent)
+      raise RejectedInput, 'parent is not an existing directory' unless File.directory?(parent)
+
+      resolved_parent = File.realpath(parent)
+      raise RejectedInput, 'resolved parent escapes configured root' unless inside?(@root, resolved_parent)
+
+      flags = File::WRONLY | File::CREAT | File::EXCL
+      flags |= File::NOFOLLOW if defined?(File::NOFOLLOW)
+      File.open(candidate, flags, 0o600) { |file| file.write(content) }
+      candidate
+    rescue Errno::EEXIST
+      raise RejectedInput, 'refusing to overwrite an existing path or symlink'
+    rescue Errno::ELOOP
+      raise RejectedInput, 'refusing to follow a symlink target'
+    rescue Errno::ENOENT, Errno::EACCES => e
+      raise RejectedInput, "path cannot be created safely: #{e.class}"
+    end
+
+    private
+
+    def inside?(root, candidate)
+      candidate == root || candidate.start_with?(root + File::SEPARATOR)
+    end
+  end
+
+  class BoundedCommand
+    Result = Struct.new(:stdout, :stderr, :status, keyword_init: true)
+
+    def initialize(executable:, argv:, timeout_seconds: 5, max_output_bytes: 16_384, env: {})
+      @executable = executable
+      @argv = argv.map(&:to_s)
+      @timeout_seconds = timeout_seconds
+      @max_output_bytes = max_output_bytes
+      @env = env
+    end
+
+    def run
+      stdout_read, stdout_write = IO.pipe
+      stderr_read, stderr_write = IO.pipe
+      pid = Process.spawn(
+        @env, @executable, *@argv,
+        out: stdout_write, err: stderr_write,
+        pgroup: true, unsetenv_others: true
+      )
+      stdout_write.close
+      stderr_write.close
+      stdout = +''
+      stderr = +''
+      readers = [stdout_read, stderr_read]
+      deadline = monotonic_now + @timeout_seconds
+      until readers.empty?
+        remaining = deadline - monotonic_now
+        if remaining <= 0
+          terminate_process_group(pid)
+          raise CommandTimeout.new(pid)
+        end
+        ready, = IO.select(readers, nil, nil, [remaining, 0.05].min)
+        next unless ready
+
+        ready.each do |io|
+          begin
+            chunk = io.read_nonblock(4_096)
+            if io.equal?(stdout_read)
+              stdout << chunk
+            else
+              stderr << chunk
+            end
+            if stdout.bytesize + stderr.bytesize > @max_output_bytes
+              terminate_process_group(pid)
+              raise OutputLimitExceeded, 'command output exceeded configured byte limit'
+            end
+          rescue IO::WaitReadable
+            next
+          rescue EOFError
+            readers.delete(io)
+          end
+        end
+      end
+      _pid, status = Process.wait2(pid)
+      Result.new(stdout: stdout, stderr: stderr, status: status)
+    ensure
+      [stdout_read, stdout_write, stderr_read, stderr_write].each do |io|
+        io.close if io && !io.closed?
+      end
+    end
+
+    private
+
+    def monotonic_now
+      Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    end
+
+    def terminate_process_group(pid)
+      begin
+        Process.kill('TERM', -pid)
+      rescue Errno::ESRCH
+        nil
+      end
+      deadline = monotonic_now + 1.0
+      loop do
+        begin
+          return if Process.waitpid(pid, Process::WNOHANG)
+        rescue Errno::ECHILD
+          return
+        end
+        if monotonic_now >= deadline
+          begin
+            Process.kill('KILL', -pid)
+          rescue Errno::ESRCH
+            nil
+          end
+          begin
+            Process.waitpid(pid)
+          rescue Errno::ECHILD
+            nil
+          end
+          return
+        end
+        sleep 0.01
+      end
+    end
+  end
+
+  class WorkerSupervisor
+    attr_reader :workers
+
+    def initialize(worker_count: 2)
+      @queue = Queue.new
+      @errors = Queue.new
+      @stopped = false
+      @workers = worker_count.times.map do
+        Thread.new do
+          loop do
+            job = @queue.pop
+            break if job.equal?(:shutdown)
+
+            begin
+              job.call
+            rescue StandardError => e
+              @errors << e
+            end
+          end
+        end
+      end
+    end
+
+    def submit(&block)
+      raise RejectedInput, 'supervisor is shut down' if @stopped
+
+      @queue << block
+    end
+
+    def errors
+      drained = []
+      drained << @errors.pop until @errors.empty?
+      drained
+    end
+
+    def shutdown(timeout_seconds: 2)
+      return if @stopped
+
+      @stopped = true
+      @workers.each { @queue << :shutdown }
+      deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + timeout_seconds
+      @workers.each do |worker|
+        remaining = deadline - Process.clock_gettime(Process::CLOCK_MONOTONIC)
+        raise CommandTimeout.new(0) if remaining <= 0 || !worker.join(remaining)
+      end
+      @workers.clear
     end
   end
 
@@ -347,5 +546,131 @@ class Pass7E3SecurityProductionSmoke < Minitest::Test
   ensure
     Thread.current[:pass7e3_fiber_local] = nil
     Thread.current.thread_variable_set(:pass7e3_thread_local, nil)
+  end
+
+  def test_atomic_file_boundary_creates_new_file_inside_root
+    Dir.mktmpdir do |root|
+      boundary = Pass7E3::AtomicFileBoundary.new(root)
+      path = boundary.create('new-file.txt', 'content')
+      assert_equal 'content', File.read(path)
+    end
+  end
+
+  def test_atomic_file_boundary_refuses_overwrite
+    Dir.mktmpdir do |root|
+      target = File.join(root, 'existing.txt')
+      File.write(target, 'preserve-me')
+      boundary = Pass7E3::AtomicFileBoundary.new(root)
+      assert_raises(Pass7E3::RejectedInput) { boundary.create('existing.txt', 'replace') }
+      assert_equal 'preserve-me', File.read(target)
+    end
+  end
+
+  def test_atomic_file_boundary_refuses_symlink_target
+    Dir.mktmpdir do |root|
+      Dir.mktmpdir do |outside|
+        target = File.join(outside, 'secret.txt')
+        File.write(target, 'secret')
+        File.symlink(target, File.join(root, 'link.txt'))
+        boundary = Pass7E3::AtomicFileBoundary.new(root)
+        assert_raises(Pass7E3::RejectedInput) { boundary.create('link.txt', 'overwrite') }
+        assert_equal 'secret', File.read(target)
+      end
+    end
+  end
+
+  def test_atomic_file_boundary_refuses_symlink_parent
+    Dir.mktmpdir do |root|
+      Dir.mktmpdir do |outside|
+        File.symlink(outside, File.join(root, 'linked-dir'))
+        boundary = Pass7E3::AtomicFileBoundary.new(root)
+        assert_raises(Pass7E3::RejectedInput) { boundary.create('linked-dir/new.txt', 'x') }
+        refute File.exist?(File.join(outside, 'new.txt'))
+      end
+    end
+  end
+
+  def test_bounded_command_returns_stdout_stderr_and_status
+    result = Pass7E3::BoundedCommand.new(
+      executable: RbConfig.ruby,
+      argv: ['-e', 'STDOUT.write("out"); STDERR.write("err"); exit 3'],
+      timeout_seconds: 5,
+      max_output_bytes: 1024
+    ).run
+    assert_equal 'out', result.stdout
+    assert_equal 'err', result.stderr
+    assert_equal 3, result.status.exitstatus
+  end
+
+  def test_bounded_command_times_out_and_reaps_process_group
+    command = Pass7E3::BoundedCommand.new(
+      executable: RbConfig.ruby,
+      argv: ['-e', 'STDOUT.sync = true; STDOUT.write(Process.pid.to_s); sleep 30'],
+      timeout_seconds: 0.3,
+      max_output_bytes: 1024
+    )
+    error = assert_raises(Pass7E3::CommandTimeout) { command.run }
+    assert_operator error.pid, :>, 0
+    sleep 0.1
+    assert_raises(Errno::ESRCH) { Process.kill(0, -error.pid) }
+  end
+
+  def test_bounded_command_enforces_output_limit
+    command = Pass7E3::BoundedCommand.new(
+      executable: RbConfig.ruby,
+      argv: ['-e', 'STDOUT.write("x" * 10000)'],
+      timeout_seconds: 5,
+      max_output_bytes: 128
+    )
+    assert_raises(Pass7E3::OutputLimitExceeded) { command.run }
+  end
+
+  def test_bounded_command_controls_environment
+    result = Pass7E3::BoundedCommand.new(
+      executable: RbConfig.ruby,
+      argv: ['-e', 'print ENV.fetch("PASS7E3_SAFE"); print ENV.key?("PASS7E3_SECRET")'],
+      timeout_seconds: 5,
+      max_output_bytes: 1024,
+      env: { 'PASS7E3_SAFE' => 'visible' }
+    ).run
+    assert_equal 'visiblefalse', result.stdout
+  end
+
+  def test_bounded_command_escalates_to_kill_when_term_ignored
+    command = Pass7E3::BoundedCommand.new(
+      executable: RbConfig.ruby,
+      argv: ['-e', "trap('TERM') { }; STDOUT.sync = true; STDOUT.write(Process.pid.to_s); sleep 30"],
+      timeout_seconds: 0.2,
+      max_output_bytes: 1024
+    )
+    error = assert_raises(Pass7E3::CommandTimeout) { command.run }
+    sleep 0.1
+    assert_raises(Errno::ESRCH) { Process.kill(0, -error.pid) }
+  end
+
+  def test_text_boundary_rejects_oversized_pattern
+    boundary = Pass7E3::TextBoundary.new
+    pattern = Regexp.new('a' * 257)
+    assert_raises(Pass7E3::RejectedInput) { boundary.match?(pattern, 'a') }
+  end
+
+  def test_worker_supervisor_surfaces_worker_exception
+    supervisor = Pass7E3::WorkerSupervisor.new(worker_count: 2)
+    supervisor.submit { raise 'worker boom' }
+    supervisor.shutdown(timeout_seconds: 2)
+    errors = supervisor.errors
+    assert_equal 1, errors.length
+    assert_equal 'worker boom', errors.first.message
+  end
+
+  def test_worker_supervisor_shutdown_joins_workers
+    supervisor = Pass7E3::WorkerSupervisor.new(worker_count: 2)
+    values = Queue.new
+    20.times { |i| supervisor.submit { values << i } }
+    supervisor.shutdown(timeout_seconds: 2)
+    collected = []
+    collected << values.pop until values.empty?
+    assert_equal (0...20).to_a, collected.sort
+    assert_empty supervisor.workers
   end
 end

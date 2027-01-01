@@ -1,0 +1,10 @@
+{
+  "runner": "Pass 7E4",
+  "results_csv": "docs/evaluation/g3-evidence/runtime-2027-01-01/run2/runtime_results.csv",
+  "summary_txt": "docs/evaluation/g3-evidence/runtime-2027-01-01/run2/summary.txt",
+  "counts_by_status": {
+    "PASS": 12
+  },
+  "certification_claim": false,
+  "note": "Passing test suites are necessary but not sufficient for G3; security residuals and evidence review remain."
+}

@@ -1,0 +1,10 @@
+Run options: --seed 28893
+
+# Running:
+
+./home/nemesis/projects/nemesis-workspace/ruby-agent-skills-local-pack/evaluation/ruby-runtime-compatibility/cross_version_contracts.rb:221: warning: passing arguments to Enumerable#to_set is deprecated
+...............................
+
+Finished in 0.214396s, 149.2566 runs/s, 368.4772 assertions/s.
+
+32 runs, 79 assertions, 0 failures, 0 errors, 0 skips

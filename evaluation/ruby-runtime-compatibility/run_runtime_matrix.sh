@@ -13,6 +13,16 @@ if [[ -z "${PASS7E4_OUTPUT_DIR:-}" || -z "${PASS7E4_OUTPUT_DIR//[[:space:]]/}" ]
   exit 64
 fi
 
+SUITE_TIMEOUT_SECONDS="${PASS7E4_SUITE_TIMEOUT_SECONDS:-120}"
+if [[ ! "$SUITE_TIMEOUT_SECONDS" =~ ^[0-9]+([.][0-9]+)?$ ]] || [[ "$SUITE_TIMEOUT_SECONDS" =~ ^0+([.]0+)?$ ]]; then
+  printf 'ERROR: PASS7E4_SUITE_TIMEOUT_SECONDS must be a positive number of seconds.\n' >&2
+  exit 64
+fi
+if ! command -v timeout >/dev/null 2>&1; then
+  printf 'ERROR: timeout command is required for bounded suite execution.\n' >&2
+  exit 69
+fi
+
 # Strip trailing slashes (except "/") so bash -L checks the symlink itself, not its target.
 OUT="$PASS7E4_OUTPUT_DIR"
 while [[ "$OUT" != "/" && "$OUT" == */ ]]; do
@@ -110,7 +120,9 @@ run_runtime() {
     log="$OUT/${target}_$(basename "${suite%.rb}").log"
     total_suites=$((total_suites + 1))
     # Clear caller Ruby/gem env so target interpreter and its bundled gems are isolated.
-    if env -u GEM_HOME -u GEM_PATH -u MY_RUBY_HOME -u RUBY_VERSION -u IRBRC \
+    # Bound each suite in wall-clock time; timeout terminates the suite process group.
+    if timeout --signal=TERM --kill-after=5 "$SUITE_TIMEOUT_SECONDS" \
+        env -u GEM_HOME -u GEM_PATH -u MY_RUBY_HOME -u RUBY_VERSION -u IRBRC \
         PATH="$bindir:/usr/local/bin:/usr/bin:/bin" \
         PASS7E2_EXPECTED_VERSION="$target" \
         "$binary" "$HERE/$suite" >"$log" 2>&1; then
@@ -121,6 +133,9 @@ run_runtime() {
       status="FAIL"
       failed_suites=$((failed_suites + 1))
       overall_fail=1
+      if [[ $rc -eq 124 ]]; then
+        printf '\nTIMEOUT: suite exceeded %s seconds\n' "$SUITE_TIMEOUT_SECONDS" >> "$log"
+      fi
     fi
     printf '%s,%s,%s,%s,%s,%s\n' "$target" "$suite" "$status" "$rc" "$version" "$log" >> "$CSV"
     printf '  %-48s %s (exit %s)\n' "$suite" "$status" "$rc" | tee -a "$SUMMARY"

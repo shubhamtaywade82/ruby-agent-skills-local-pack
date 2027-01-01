@@ -1,17 +1,17 @@
 control_area,canonical_ids,normative_control,evidence_status,residual_gap
-Authorization vs visibility,CORE-008;RUNTIME-001,ALLOWLIST_AND_POLICY,PASS_LOCAL_3_3_8,Real application principal/resource authorization not tested
-Dynamic dispatch,RUNTIME-001;RUNTIME-003,FINITE_ALLOWLIST,PASS_LOCAL_3_3_8,Actual application call-site audit pending
-Dynamic evaluation,RUNTIME-004,NO_UNTRUSTED_EVAL,POLICY_REVIEW_ONLY,No hostile Ruby source evaluated; no repository-wide scan
-Filesystem paths/symlinks,IO-003;IO-002,ROOT_CONTAINMENT_AND_SYMLINK_CHECK,PASS_LOCAL_3_3_8,TOCTOU and cross-platform write safety not tested
-Subprocess execution,IO-004;CORE-011,FIXED_EXECUTABLE_ARGV_ENV_STATUS,PASS_LOCAL_3_3_8,Timeout/process-group/option injection remain open
-Deserialization,DATA-001;DATA-002;IO-001;RUNTIME-004,SAFE_DATA_PARSING,PASS_LOCAL_3_3_8,Schema validation/adversarial corpora pending
-Strict conversion,DATA-001;DATA-002,COMPLETE_INPUT_PARSE,PASS_LOCAL_3_3_8,Domain bounds/precision remain app-specific
-Regexp/text,DATA-004;DATA-007;DATA-008,PATCHED_RUNTIME_BOUNDED_INPUT,PARTIAL_LOCAL_3_3_8,No ReDoS/advisory payloads; 3.3.8 is affected
-Resource lifecycle,CORE-012;IO-002,BLOCK_SCOPED_CLEANUP,PASS_LOCAL_3_3_8,Windows/crash/application handles not covered
-Secrets/logging,QUALITY-003;IO-004,STRUCTURED_REDACTION,FIXTURE_ONLY,Production logger/APM integration not supplied
-Concurrency/shared state,RUNTIME-006;OBJ-008,SYNCHRONIZATION_OWNERSHIP,PASS_LOCAL_3_3_8,Ractor/cancellation/race-stress not certified
-Exception recovery,CORE-011;CORE-012,NARROW_RESCUE_PRESERVE_FAILURE,PRIOR_SUITE_PASS_LOCAL_3_3_8,Adapter idempotency/retry contract pending
-Mutation/aliasing,OBJ-008;OBJ-002,EXPLICIT_OWNERSHIP,PRIOR_SUITE_PASS_LOCAL_3_3_8,Application domain ownership review pending
-Dependency supply chain,QUALITY-004;IO-001,LOCK_SCAN_PIN_BUILD,POLICY_ONLY,No target runtime dependency/native extension build
-Production observability,QUALITY-003;QUALITY-004;RUNTIME-005,STRUCTURED_DIAGNOSTICS_REDACTED,FIXTURE_ONLY,Production logging/metrics pipeline not supplied
-Cross-version execution,ALL_47,MRI_4_0_10_AND_4_1_0,BLOCKED,Target runtimes unavailable; see Pass 7E2
+Authorization vs visibility,CORE-008;RUNTIME-001,ALLOWLIST_AND_POLICY,PASS_LOCAL_4_0_10_AND_4_1_0,Real application principal/resource authorization not tested (SEC-04 open)
+Dynamic dispatch,RUNTIME-001;RUNTIME-003,FINITE_ALLOWLIST,PASS_LOCAL_4_0_10_AND_4_1_0,Actual application call-site audit pending (SEC-11)
+Dynamic evaluation,RUNTIME-004,NO_UNTRUSTED_EVAL,POLICY_REVIEW_ONLY,No hostile Ruby source evaluated; no repository-wide consumer scan (SEC-11)
+Filesystem paths/symlinks,IO-003;IO-002,ROOT_CONTAINMENT_AND_SYMLINK_CHECK,PASS_LOCAL_4_0_10_AND_4_1_0,Atomic create/no-follow and parent realpath tests pass; deployment mount/TOCTOU evidence open (SEC-02)
+Subprocess execution,IO-004;CORE-011,FIXED_EXECUTABLE_ARGV_ENV_STATUS,PASS_LOCAL_4_0_10_AND_4_1_0,Runner timeout and BoundedCommand process-group/output tests pass; consuming app wrapper evidence open (SEC-03)
+Deserialization,DATA-001;DATA-002;IO-001;RUNTIME-004,SAFE_DATA_PARSING,PASS_LOCAL_4_0_10_AND_4_1_0,Application schema validation/adversarial corpora pending (SEC-06)
+Strict conversion,DATA-001;DATA-002,COMPLETE_INPUT_PARSE,PASS_LOCAL_4_0_10_AND_4_1_0,Domain bounds/precision remain application-specific
+Regexp/text,DATA-004;DATA-007;DATA-008,PATCHED_RUNTIME_BOUNDED_INPUT,PARTIAL_LOCAL_4_0_10_AND_4_1_0,Patched target runtimes and pattern/input bounds tested; application regex review and hostile payload policy remain open (SEC-07)
+Resource lifecycle,CORE-012;IO-002,BLOCK_SCOPED_CLEANUP,PASS_LOCAL_4_0_10_AND_4_1_0,Windows/crash/application handles not covered (SEC-10)
+Secrets/logging,QUALITY-003;IO-004,STRUCTURED_REDACTION,FIXTURE_ONLY,Production logger/APM integration not supplied (SEC-05)
+Concurrency/shared state,RUNTIME-006;OBJ-008,SYNCHRONIZATION_OWNERSHIP,PASS_LOCAL_4_0_10_AND_4_1_0,Reference WorkerSupervisor tests pass; Ractor/cancellation/application supervision not certified (SEC-08)
+Exception recovery,CORE-011;CORE-012,NARROW_RESCUE_PRESERVE_FAILURE,PASS_LOCAL_4_0_10_AND_4_1_0,Adapter idempotency/retry contract application-specific
+Mutation/aliasing,OBJ-008;OBJ-002,EXPLICIT_OWNERSHIP,PASS_LOCAL_4_0_10_AND_4_1_0,Application domain ownership review pending
+Dependency supply chain,QUALITY-004;IO-001,LOCK_SCAN_PIN_BUILD,PARTIAL_TARGET_RUNTIME_ONLY,No consuming-application dependency/native extension build supplied (SEC-09)
+Production observability,QUALITY-003;QUALITY-004;RUNTIME-005,STRUCTURED_DIAGNOSTICS_REDACTED,FIXTURE_ONLY,Production logging/metrics pipeline not supplied (SEC-05)
+Cross-version execution,ALL_47,MRI_4_0_10_AND_4_1_0,PASS_CURRENT_IMPLEMENTATION_4_0_10_AND_4_1_0,"Verified docs/evaluation/g3-evidence/runtime-2027-01-01/run1,run2: 12/12 PASS x 2 runs; 197 runs/440 assertions per runtime, 1 ri skip per runtime"

@@ -1,0 +1,70 @@
+Run options: --seed 22302
+
+# Running:
+
+...E......EF................E.E.EE.E.E.E
+
+Finished in 0.135311s, 295.6148 runs/s, 339.9570 assertions/s.
+
+  1) Error:
+Pass7E3SecurityProductionSmoke#test_worker_supervisor_shutdown_joins_workers:
+NameError: uninitialized constant Pass7E3::WorkerSupervisor
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:445:in 'Pass7E3SecurityProductionSmoke#test_worker_supervisor_shutdown_joins_workers'
+
+  2) Error:
+Pass7E3SecurityProductionSmoke#test_bounded_command_enforces_output_limit:
+NameError: uninitialized constant Pass7E3::BoundedCommand
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:420:in 'Pass7E3SecurityProductionSmoke#test_bounded_command_enforces_output_limit'
+
+  3) Failure:
+Pass7E3SecurityProductionSmoke#test_text_boundary_rejects_oversized_pattern [evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:432]:
+Pass7E3::RejectedInput expected but nothing was raised.
+
+  4) Error:
+Pass7E3SecurityProductionSmoke#test_worker_supervisor_surfaces_worker_exception:
+NameError: uninitialized constant Pass7E3::WorkerSupervisor
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:436:in 'Pass7E3SecurityProductionSmoke#test_worker_supervisor_surfaces_worker_exception'
+
+  5) Error:
+Pass7E3SecurityProductionSmoke#test_bounded_command_times_out_and_reaps_process_group:
+NameError: uninitialized constant Pass7E3::BoundedCommand
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:407:in 'Pass7E3SecurityProductionSmoke#test_bounded_command_times_out_and_reaps_process_group'
+
+  6) Error:
+Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_creates_new_file_inside_root:
+NameError: uninitialized constant Pass7E3::AtomicFileBoundary
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:354:in 'block in Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_creates_new_file_inside_root'
+    /home/nemesis/.rvm/rubies/ruby-4.1.0/lib/ruby/4.1.0/tmpdir.rb:105:in 'Dir.mktmpdir'
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:353:in 'Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_creates_new_file_inside_root'
+
+  7) Error:
+Pass7E3SecurityProductionSmoke#test_bounded_command_returns_stdout_stderr_and_status:
+NameError: uninitialized constant Pass7E3::BoundedCommand
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:395:in 'Pass7E3SecurityProductionSmoke#test_bounded_command_returns_stdout_stderr_and_status'
+
+  8) Error:
+Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_refuses_overwrite:
+NameError: uninitialized constant Pass7E3::AtomicFileBoundary
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:364:in 'block in Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_refuses_overwrite'
+    /home/nemesis/.rvm/rubies/ruby-4.1.0/lib/ruby/4.1.0/tmpdir.rb:105:in 'Dir.mktmpdir'
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:361:in 'Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_refuses_overwrite'
+
+  9) Error:
+Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_refuses_symlink_target:
+NameError: uninitialized constant Pass7E3::AtomicFileBoundary
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:376:in 'block (2 levels) in Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_refuses_symlink_target'
+    /home/nemesis/.rvm/rubies/ruby-4.1.0/lib/ruby/4.1.0/tmpdir.rb:105:in 'Dir.mktmpdir'
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:372:in 'block in Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_refuses_symlink_target'
+    /home/nemesis/.rvm/rubies/ruby-4.1.0/lib/ruby/4.1.0/tmpdir.rb:105:in 'Dir.mktmpdir'
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:371:in 'Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_refuses_symlink_target'
+
+ 10) Error:
+Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_refuses_symlink_parent:
+NameError: uninitialized constant Pass7E3::AtomicFileBoundary
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:387:in 'block (2 levels) in Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_refuses_symlink_parent'
+    /home/nemesis/.rvm/rubies/ruby-4.1.0/lib/ruby/4.1.0/tmpdir.rb:105:in 'Dir.mktmpdir'
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:385:in 'block in Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_refuses_symlink_parent'
+    /home/nemesis/.rvm/rubies/ruby-4.1.0/lib/ruby/4.1.0/tmpdir.rb:105:in 'Dir.mktmpdir'
+    evaluation/ruby-runtime-compatibility/security_controls_smoke.rb:384:in 'Pass7E3SecurityProductionSmoke#test_atomic_file_boundary_refuses_symlink_parent'
+
+40 runs, 46 assertions, 1 failures, 9 errors, 0 skips
