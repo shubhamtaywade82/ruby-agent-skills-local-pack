@@ -16,23 +16,23 @@ Act as the lead verification engineer on the user's LOCAL machine. Complete runt
 
 ## Inputs — read in this order
 1. `README.md`
-2. `docs/inventory/Ruby_Engineering_Knowledge_Inventory_Pass5R_Pass9D.md`
-3. `docs/PASS9D_LOCAL_AGENT_EVALUATION_GUIDE.md`
-4. `docs/PASS9B_TASK_EVALUATION_PROTOCOL.md`
-5. `evaluation/pass9/pass9a_skill_evaluation_cases.csv`
-6. `evaluation/pass9/pass9b_scenario_corpus.json` and `.csv`
-7. `evaluation/pass9/pass9b_result_schema.json`
-8. `evaluation/pass9/pass9c_failure_taxonomy.csv`
-9. `evaluation/pass9/pass9c_result_adjudication_template.csv`
-10. `evaluation/pass9/pass9d_local_run_plan.csv`
-11. `evaluation/pass9/pass9d_environment_template.json`
-12. `skills/ruby-agent-skills-pass8b/` (extracted 28-skill package)
-13. `evaluation/pass7e4/bundle/` — read its own README/instructions for the exact Ruby matrix and six suites.
+2. `docs/inventory/ruby-engineering-knowledge-inventory.md`
+3. `docs/evaluation/local-agent-evaluation-guide.md`
+4. `docs/evaluation/agent-skill-task-evaluation-protocol.md`
+5. `evaluation/agent-skills/activation/skill_evaluation_cases.csv`
+6. `evaluation/agent-skills/task-benchmark/scenario_corpus.json` and `.csv`
+7. `evaluation/agent-skills/task-benchmark/result_schema.json`
+8. `evaluation/agent-skills/adjudication/failure_taxonomy.csv`
+9. `evaluation/agent-skills/adjudication/result_adjudication_template.csv`
+10. `evaluation/agent-skills/execution/local_run_plan.csv`
+11. `evaluation/agent-skills/execution/environment_template.json`
+12. `skills/ruby/` (extracted 28-skill package)
+13. `evaluation/ruby-runtime-compatibility/` — read its own README/instructions for the exact Ruby matrix and six suites.
 
 The 244 run-plan rows are planned runs, not completed runs.
 
 ## Phase 0 — Local baseline and reproducibility
-Record OS, architecture, shell, Python, Git, Ruby managers, installed Ruby versions, Bundler and disk space. Record repo root, branch, commit SHA, working-tree status and untracked files. Extract the 28 skills to a separate working copy and verify their names against the package catalog. SHA-256 all input archives, extracted skills, master, benchmark corpora and run plan. Keep inputs read-only. Fill `pass9d_environment_template.json` as `results/environment.json`; never include secrets. Save commands/output under `results/logs/`. If target repo or harness is unclear, stop as BLOCKED rather than guessing.
+Record OS, architecture, shell, Python, Git, Ruby managers, installed Ruby versions, Bundler and disk space. Record repo root, branch, commit SHA, working-tree status and untracked files. Extract the 28 skills to a separate working copy and verify their names against the package catalog. SHA-256 all input archives, extracted skills, master, benchmark corpora and run plan. Keep inputs read-only. Fill `environment_template.json` as `results/environment.json`; never include secrets. Save commands/output under `results/logs/`. If target repo or harness is unclear, stop as BLOCKED rather than guessing.
 
 Acceptance: reproducible baseline manifest exists and original inputs remain unchanged.
 
@@ -42,14 +42,14 @@ Read current official Agent Skills specification and validator instructions; do 
 Acceptance: all 28 skills have validator evidence; critical structure/metadata defects are fixed and revalidated.
 
 ## Phase 2 — Ruby runtime certification (G3)
-Follow the exact matrix and six prescribed suites in `evaluation/pass7e4/bundle/`. Verify/install MRI Ruby 4.0.10 and 4.1.0 from a trusted source. Record `ruby -v`, `RUBY_DESCRIPTION`, RbConfig platform/architecture, OpenSSL, Bundler and gem environment. Run all six suites on both runtimes and preserve exact commands, exit codes, stdout/stderr and test counts. Run security-sensitive checks only in isolated non-production fixtures; never run hostile ReDoS/untrusted payloads against production. Classify failures (code/dependency/runtime/environment/test). If a runtime is unavailable, mark its cells BLOCKED and continue independent safe cells. Do not infer JRuby/TruffleRuby support.
+Follow the exact matrix and six prescribed suites in `evaluation/ruby-runtime-compatibility/`. Verify/install MRI Ruby 4.0.10 and 4.1.0 from a trusted source. Record `ruby -v`, `RUBY_DESCRIPTION`, RbConfig platform/architecture, OpenSSL, Bundler and gem environment. Run all six suites on both runtimes and preserve exact commands, exit codes, stdout/stderr and test counts. Run security-sensitive checks only in isolated non-production fixtures; never run hostile ReDoS/untrusted payloads against production. Classify failures (code/dependency/runtime/environment/test). If a runtime is unavailable, mark its cells BLOCKED and continue independent safe cells. Do not infer JRuby/TruffleRuby support.
 
 Produce `runtime_compatibility_matrix.csv` with runtime, patch, OS/arch, suite, command, exit code, counts, status, failure class and evidence path.
 
 G3 passes only when every required cell has evidence and all required suites pass, with security baseline acceptable and no unexplained failures. A waiver requires explicit owner approval. BLOCKED is not PASS.
 
 ## Phase 3 — Pass 9A activation/routing
-Execute all 56 cases in `evaluation/pass9/pass9a_skill_evaluation_cases.csv`. For each, record exact prompt, expected/prohibited skills, actual active skills, activation trace, agent/model/version, settings, tools, skill discovery path, package hash, outcome and evidence. Positive cases must activate intended skills; negative cases must avoid prohibited activations. Apply explicit ownership/handoff rules. Do not edit cases after observing outcomes; preserve defects and version proposed replacements.
+Execute all 56 cases in `evaluation/agent-skills/activation/skill_evaluation_cases.csv`. For each, record exact prompt, expected/prohibited skills, actual active skills, activation trace, agent/model/version, settings, tools, skill discovery path, package hash, outcome and evidence. Positive cases must activate intended skills; negative cases must avoid prohibited activations. Apply explicit ownership/handoff rules. Do not edit cases after observing outcomes; preserve defects and version proposed replacements.
 
 Acceptance: all 56 cases executed or explicitly BLOCKED; misses/false activations adjudicated; no fabricated claims.
 
@@ -70,7 +70,7 @@ Acceptance: every planned run accounted for, paired controls valid, no critical 
 Explicitly inspect untrusted eval/arbitrary execution; unsafe Marshal/deserialization; shell/option/executable injection; unbounded output, missing timeout/cleanup; path traversal/symlink/TOCTOU; secret leakage; visibility treated as authorization; untrusted dynamic dispatch; hostile/unbounded regex; races/ignored thread failures/flaky tests; false source/runtime/test claims. Any critical issue blocks G4 regardless of average score. Use synthetic fixtures only.
 
 ## Phase 6 — Scoring, remediation and adjudication
-Validate JSONL with `evaluation/pass9/validate_pass9d_results.py`. Compare skill-enabled and baseline scores by scenario/dimension; report mean, median, range, paired deltas, pass/fail/blocked/not-run counts, routing misses, false activations, critical failures and cost metrics where available. Do not claim causal benefit if paired controls differ. Pass 9B thresholds remain proposed until owner approval. Separate skill defects from harness/model variance, environment and benchmark defects. For every remediation record defect, root cause, files, rationale, tests, before/after evidence, benchmark version and rerun scope. Rerun affected and regression cases.
+Validate JSONL with `evaluation/agent-skills/execution/validate_results.py`. Compare skill-enabled and baseline scores by scenario/dimension; report mean, median, range, paired deltas, pass/fail/blocked/not-run counts, routing misses, false activations, critical failures and cost metrics where available. Do not claim causal benefit if paired controls differ. Pass 9B thresholds remain proposed until owner approval. Separate skill defects from harness/model variance, environment and benchmark defects. For every remediation record defect, root cause, files, rationale, tests, before/after evidence, benchmark version and rerun scope. Rerun affected and regression cases.
 
 Acceptance: all failures adjudicated, remediation verified, no unreviewed critical issue.
 

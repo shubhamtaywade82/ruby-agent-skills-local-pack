@@ -219,7 +219,7 @@ class RunnerSafetyTests(unittest.TestCase):
         self.write_runner(
             "#!/usr/bin/env bash\n"
             'HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"\n'
-            'OUT="${PASS7E4_OUTPUT_DIR:-$HERE/pass7e4_results}"\n'
+            'OUT="${PASS7E4_OUTPUT_DIR:-$HERE/runtime_results}"\n'
             'mkdir -p "$OUT"\n'
             "exit 0\n"
         )

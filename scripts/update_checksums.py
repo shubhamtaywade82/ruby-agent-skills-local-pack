@@ -11,7 +11,7 @@ EXCLUDED_DIRS = {
     ".ruby-lsp",
     ".ai-kit",
     ".remember",
-    "pass9d-results",
+    "agent-evaluation-results",
     "__pycache__",
     ".pytest_cache",
 }
@@ -26,7 +26,7 @@ def sha256(path: Path) -> str:
 
 
 def write_report_manifest() -> int:
-    report = ROOT / "evaluation" / "pass7e4" / "report"
+    report = ROOT / "evaluation" / "history" / "pass7e4" / "report"
     entries: list[tuple[str, str]] = []
     for path in report.rglob("*"):
         if not path.is_file() or path == report / "SHA256SUMS":

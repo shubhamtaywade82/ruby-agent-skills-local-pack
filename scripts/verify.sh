@@ -9,7 +9,7 @@ sha256sum -c SHA256SUMS >/dev/null
 
 echo "==> Pass 7E4 report SHA256SUMS"
 (
-  cd evaluation/pass7e4/report
+  cd evaluation/history/pass7e4/report
   sha256sum -c SHA256SUMS >/dev/null
 )
 
@@ -19,8 +19,8 @@ import csv
 import hashlib
 from pathlib import Path
 
-bundle = Path("evaluation/pass7e4/bundle")
-with (bundle / "pass7e4_package_manifest.csv").open(
+bundle = Path("evaluation/ruby-runtime-compatibility")
+with (bundle / "package_manifest.csv").open(
     newline="", encoding="utf-8-sig"
 ) as handle:
     rows = list(csv.DictReader(handle))
@@ -54,10 +54,10 @@ echo "==> No tracked local report state"
 python3 scripts/verify_repo.py tracked-kit-reports
 
 echo "==> Pass 9 validator tests"
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evaluation/pass9/tests
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evaluation/agent-skills/execution/tests
 
 echo "==> Pass 7E4 runner tests"
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evaluation/pass7e4/tests
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s evaluation/ruby-runtime-compatibility/tests
 
 echo "==> Verification helper tests"
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests
@@ -67,19 +67,19 @@ python3 - <<'PY'
 import csv
 from pathlib import Path
 
-package = Path("skills/ruby-agent-skills-pass8b")
-with (package / "SKILL_MANIFEST.csv").open(
+package = Path("skills/ruby")
+with (package / "skill_manifest.csv").open(
     newline="", encoding="utf-8"
 ) as handle:
     manifest = list(csv.DictReader(handle))
 manifest_names = sorted(row["skill"] for row in manifest)
 skill_dirs = sorted(
-    path.name for path in (package / "skills").iterdir() if path.is_dir()
+    path.name for path in package.iterdir() if path.is_dir()
 )
 if manifest_names != skill_dirs or len(skill_dirs) != 28:
     raise SystemExit("skill manifest does not match skill directories")
 for name in skill_dirs:
-    text = (package / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+    text = (package / name / "SKILL.md").read_text(encoding="utf-8")
     if not text.startswith("---\n"):
         raise SystemExit(f"missing frontmatter: {name}")
     end = text.find("\n---\n", 4)
@@ -101,7 +101,7 @@ PY
 
 echo "==> Shell syntax"
 bash -n \
-  evaluation/pass7e4/bundle/run_pass7e4_matrix.sh \
+  evaluation/ruby-runtime-compatibility/run_runtime_matrix.sh \
   samples/agent-kit/install.sh \
   scripts/verify.sh
 

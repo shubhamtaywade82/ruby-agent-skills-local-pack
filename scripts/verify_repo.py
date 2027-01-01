@@ -13,10 +13,10 @@ from pathlib import Path
 from urllib.parse import unquote
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-INVENTORY = Path("docs/inventory/Ruby_Engineering_Knowledge_Inventory_Pass5R_Pass9D.md")
-SKILL_MANIFEST = Path("skills/ruby-agent-skills-pass8b/SKILL_MANIFEST.csv")
-RULE_COVERAGE = Path("evaluation/pass7e4/bundle/pass7e2_rule_test_coverage.csv")
-RUNNER = Path("evaluation/pass7e4/bundle/run_pass7e4_matrix.sh")
+INVENTORY = Path("docs/inventory/ruby-engineering-knowledge-inventory.md")
+SKILL_MANIFEST = Path("skills/ruby/skill_manifest.csv")
+RULE_COVERAGE = Path("evaluation/ruby-runtime-compatibility/rule_test_coverage.csv")
+RUNNER = Path("evaluation/ruby-runtime-compatibility/run_runtime_matrix.sh")
 TRACKED_REPORTS_PREFIX = ".ai-kit/reports"
 EXPECTED_CANONICAL_IDS = 47
 MARKDOWN_SKIP_PARTS = {
@@ -24,7 +24,7 @@ MARKDOWN_SKIP_PARTS = {
     ".ruby-lsp",
     ".ai-kit",
     ".remember",
-    "pass9d-results",
+    "agent-evaluation-results",
     "__pycache__",
     ".pytest_cache",
 }
@@ -191,7 +191,7 @@ def check_runner_output_safety(root: Path) -> str:
         raise VerificationError(f"missing runner: {RUNNER}")
     source = runner.read_text(encoding="utf-8")
     if re.search(
-        r"^\s*OUT\s*=.*PASS7E4_OUTPUT_DIR:-|PASS7E4_OUTPUT_DIR:-[^}\n]*pass7e4_results",
+        r"^\s*OUT\s*=.*PASS7E4_OUTPUT_DIR:-|PASS7E4_OUTPUT_DIR:-[^}\n]*runtime_results",
         source,
         re.M,
     ):
@@ -199,7 +199,7 @@ def check_runner_output_safety(root: Path) -> str:
             "runner still selects an implicit default output directory"
         )
 
-    default_out = runner.parent / "pass7e4_results"
+    default_out = runner.parent / "runtime_results"
     default_existed = default_out.exists()
     with tempfile.TemporaryDirectory() as tmp:
         base_env = os.environ.copy()
