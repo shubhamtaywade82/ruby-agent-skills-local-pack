@@ -8,9 +8,11 @@ Repository name: `ruby-agent-skills-local-pack` (restructured from `Ruby_Agent_S
 - `docs/PASS9D_LOCAL_AGENT_EVALUATION_GUIDE.md` — agent-evaluation handoff and result validation workflow.
 - `docs/PASS9B_TASK_EVALUATION_PROTOCOL.md` — task-evaluation design and scoring rules.
 - `skills/ruby-agent-skills-pass8b/` — 28 draft Ruby skills plus `SKILL_MANIFEST.csv`.
+- `PASS11_SOURCE_COMPLETENESS_CLOSURE.md` — Pass 11 G1/G2 source and provenance closure report, including non-recovery boundaries and remaining gates.
 - `evaluation/pass7e4/bundle/` — authoritative, manifest-verified Pass 7E4 runtime bundle and six suites.
 - `evaluation/pass7e4/report/` — Pass 7E4 local execution evidence, conditional G3 decision and report checksums.
 - `evaluation/pass9/` — Pass 9A/9B/9C/9D corpora, templates, run plan, validator and validator tests.
+- `evaluation/pass11/` — new Pass 11 G1/G2 registers (G1 dispositions, known limitations, inline coverage, source identities, 47-rule registry/provenance/crosswalk/acceptance), generator and validator. These are reconstructed Pass 11 artifacts, not recovered historical Pass 7D8/7D9 CSV exports.
 - `samples/agent-kit/` — Rails/Ruby agent kit sample, including its bundled copies of the five guides.
 - `samples/ruby-rails-architecture-sample/` — worked Rails architecture sample (`app/` and `app-after-split/`).
 - `docs/guides/` — the five Ruby/Rails guides. They are byte-identical to `samples/agent-kit/docs/guides/`; the sample copy is kept intact so `samples/agent-kit/install.sh` remains self-contained.
@@ -46,6 +48,10 @@ Repository name: `ruby-agent-skills-local-pack` (restructured from `Ruby_Agent_S
 │   ├── inventory/
 │   └── results/
 ├── evaluation/
+│   ├── pass11/
+│   │   ├── PASS11_*.csv
+│   │   ├── build_pass11_registers.py
+│   │   └── validate_pass11.py
 │   ├── pass9/
 │   │   ├── pass9*.csv|json
 │   │   ├── validate_pass9d_results.py
@@ -101,17 +107,30 @@ Validate Pass 9D result JSONL from the repository root:
 python3 evaluation/pass9/validate_pass9d_results.py pass9d-results/*/results.jsonl
 ```
 
+Validate the Pass 11 G1/G2 registers (static checks, or add `--check-urls` to re-request all 76 documentation targets):
+
+```bash
+python3 evaluation/pass11/validate_pass11.py
+python3 evaluation/pass11/validate_pass11.py --check-urls
+```
+
+To regenerate the Pass 11 registers from the canonical inventory before validation:
+
+```bash
+python3 evaluation/pass11/build_pass11_registers.py
+```
+
 The Pass 7E4 runner requires an explicit, fresh or empty `PASS7E4_OUTPUT_DIR`; it exits `64` when unset/empty and `73` when the destination is unsafe or non-empty, preserving existing evidence. See `evaluation/pass7e4/report/README.md`.
 
 ## Gate status and scope
 
 | Gate | Status | Evidence / notes |
 |---|---|---|
-| G1 — Source completeness | Open | The inventory records remaining source gaps and limits; no G1 completion claim. |
-| G2 — Knowledge/skill completeness | In progress | All 47 canonical rules have first normalized drafts and 28 draft skills exist; final adjudication/sign-off remains open. |
+| G1 — Source completeness | **Closed — owner-approved bounded corpus** | Owner approval dated 2026-12-30 (§162.1) applied to D-01–D-08; Pass 11 new registers record 7 source/scope limitations plus D-06 routing-only. Missing pages, note 24, Clean Code chapter text and historical 2020 style-guide wording are not recovered. See `PASS11_SOURCE_COMPLETENESS_CLOSURE.md`. |
+| G2 — Knowledge/skill completeness | **Closed with recorded owner-approved limitations** | Pass 11 new registers adjudicate 47/47 canonical IDs: 45 `APPROVED_WITH_BOUNDARY`, 1 `APPROVED_AFTER_SCOPE_CORRECTION` (`RUBY-CORE-010`), 1 `APPROVED_WITH_SOURCE_LIMIT` (`RUBY-QUALITY-003`); provenance remains at recorded precision and exact claim-page locators are partial 47/47. Historical Pass 7D8/7D9 CSV exports were not recovered. See `PASS11_SOURCE_COMPLETENESS_CLOSURE.md`. |
 | G3 — Technical validation | Conditional | Pass 7E4 local MRI Ruby `4.0.10`/`4.1.0` evidence: 12/12 × 2 consecutive runs (185 runs / 416 assertions / 0 failures / 0 errors / 1 explicit `ri` skip per runtime), **`CONDITIONALLY_CERTIFIED_WITH_EXPLICIT_RESTRICTIONS`**; independent human/external review pending. See `evaluation/pass7e4/report/README.md` and `certification_decision.md`. |
 | G4 — Agent readiness | Open | The Pass 9A/9B/9C/9D run plan has 244 rows, all `NOT_RUN`; official `skills-ref` validation and agent-harness runs are not yet completed. |
-| Overall certification | Not achieved | G1, G2 and G4 remain open; G3 is conditional pending review of explicit restrictions. |
+| Overall certification | Not achieved | G3 is conditional pending independent human/external review and G4 remains open; G1/G2 closure applies only within the recorded owner-approved source/evidence limitations. |
 
 - Pass 9A/9B/9C/9D agent evaluation is planned; this package does not claim those agent-harness runs have passed.
 - The 28 skills remain draft (`DRAFT_NOT_TECHNICALLY_CERTIFIED`) until the documented local certification gates are adjudicated.

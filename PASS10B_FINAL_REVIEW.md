@@ -159,3 +159,16 @@ Two independent read-only AI audits were performed (one mid-implementation audit
    - `scripts/verify_repo.py` and `scripts/tests/test_verify_repo.py` exceed the 300-line file / 30-line function soft guideline; `check_markdown_links` does not parse reference-style links or nested fences of differing lengths.
 5. **Authorization and completion status:**
    - Maintainer authorization was obtained to commit and push Pass 10B. Commit `05066613bc85394be0ff6ce31fe241167d8d9540` was pushed to `origin/main`, GitHub Actions `Verify` run `53086297609` passed, and this review record plus `SHA256SUMS` were refreshed afterward. No further authorization is pending for Pass 10B.
+
+---
+
+## 9. Post-Pass-10B status addendum (Pass 11, 2027-01-01)
+
+This review remains the historical record of the Pass 10B implementation at commit `0506661`; the G1/G2 open statuses recorded above were superseded by Pass 11 reconciliation of the owner-approved records in inventory §162/§164:
+
+- **G1:** closed for the owner-approved bounded corpus under D-01–D-08 and the finite §162.2 criterion; seven known limitations plus D-06 routing-only are recorded in new Pass 11 registers under `evaluation/pass11/`.
+- **G2:** closed with recorded owner-approved evidence limitations: 47/47 canonical IDs adjudicated (45 `APPROVED_WITH_BOUNDARY`, 1 `APPROVED_AFTER_SCOPE_CORRECTION`, 1 `APPROVED_WITH_SOURCE_LIMIT`); provenance remains at recorded precision and exact claim-page locators are partial 47/47.
+- **No recovery claim:** historical Pass 7D8/7D9 CSV exports and source PDFs/training archive remain absent and were not recovered; Pass 11 registers are new artifacts explicitly labeled as reconstructions.
+- **G3/G4 unchanged:** G3 remains `CONDITIONALLY_CERTIFIED_WITH_EXPLICIT_RESTRICTIONS` pending independent human/external review and `SEC-02`–`SEC-09` residual handling; G4 remains open with all 244 Pass 9 rows `NOT_RUN` and all 28 skills `DRAFT_NOT_TECHNICALLY_CERTIFIED`. Overall certification remains **CONDITIONAL PASS**, not DONE.
+
+See [PASS11_SOURCE_COMPLETENESS_CLOSURE.md](PASS11_SOURCE_COMPLETENESS_CLOSURE.md). No Pass 10B implementation file or raw Pass 7E4 evidence was modified by Pass 11.
