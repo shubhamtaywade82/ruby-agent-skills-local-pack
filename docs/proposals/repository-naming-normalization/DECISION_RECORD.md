@@ -1,23 +1,24 @@
 # Naming Normalization Decision Record
 
-- **Artifact status:** Owner decisions recorded — ND-02–ND-10 `APPROVED`; ND-01 `DEFERRED / BLOCKED` (freeze authorization granted, baseline exception decision pending)
+- **Artifact status:** Owner decisions recorded — ND-01–ND-10 `APPROVED` (ND-01 approved with documented baseline exception)
 - **Repository:** `ruby-agent-skills-local-pack` (`origin` = `https://github.com/shubhamtaywade82/ruby-agent-skills-local-pack.git`)
 - **Observed discovery baseline:** `c50e9e421f8cfab348642a90df7a9104b13a8e17`
-- **Current HEAD inspected:** `03cb0eefcfba75bff21f1757aacbf05275fe5da2` (`main`)
-- **Owner authorization date:** `2027-01-01`
+- **Approved `PRE_MIGRATION_SHA`:** `eeac58942c7b9fc1ef255f0c669281a1e2a019f1`
+- **Current local HEAD inspected:** `eeac58942c7b9fc1ef255f0c669281a1e2a019f1` (`main`; parent `03cb0eefcfba75bff21f1757aacbf05275fe5da2` = current `origin/main`; ahead 1)
+- **Owner authorization / approval date:** `2027-01-01`
 - **Design phase:** **COMPLETE**
-- **Implementation phase:** **BLOCKED**
-- **Migration executed:** NO — no naming rename, move or delete has been performed
+- **Naming migration implementation:** **AWAITING SEPARATE AUTHORIZATION — governance gate closed, migration NOT authorized**
+- **Migration executed:** NO — no naming rename, move, delete, flatten or historical relocation has been performed
 - **Final design recommendation:** **`APPROVE WITH FINDINGS`**
-- **Decision rule:** Each `ND` item is marked `APPROVED`, `REJECTED` or `DEFERRED` by the project owner. `ND-01` remains a hard implementation gate and is **not** fully `APPROVED` until all six gate conditions below are satisfied and independently verified.
+- **Decision rule:** Each `ND` item is marked `APPROVED`, `REJECTED` or `DEFERRED` by the project owner. `ND-01` is `APPROVED` only under the explicit documented baseline exception below; `PRE_MIGRATION_SHA` is recorded. Closing ND-01 does not authorize execution of the filesystem migration.
 
-> **Owner freeze authorization:** The owner has authorized the dedicated Pass 11 freeze and commit process. ND-01 remains a hard implementation gate and will be marked APPROVED only after all six gate conditions have been independently verified and `PRE_MIGRATION_SHA` has been recorded.
+> **Owner freeze authorization:** The owner authorized the Pass 11 freeze and commit process on 2027-01-01. ND-01 remains a hard implementation gate until all six gate conditions are satisfied or explicitly waived and `PRE_MIGRATION_SHA` is recorded. Following local audit, the owner granted **Option A: `APPROVE BASELINE EXCEPTION`** and corrected the baseline SHA from `03cb0ee` to `eeac58942c7b9fc1ef255f0c669281a1e2a019f1`.
 
 ## 1. Decision summary
 
 | ID | Decision | Owner decision (2027-01-01) | Status | Approved scope | Hard implementation gate |
 |---|---|---|---|---|---|
-| ND-01 | Freeze Pass 11 working-tree changes as a dedicated Pass 11 commit before migration; record commit SHA and clean working tree | Freeze authorization granted; baseline exception decision pending (Options A/B) | `DEFERRED / BLOCKED` — **not APPROVED** | Owner authorized freeze process only; dedicated-commit requirement unresolved | **YES — blocks all filesystem migration** |
+| ND-01 | Freeze Pass 11 working-tree changes as a dedicated Pass 11 commit before migration; record commit SHA and clean working tree | `APPROVED — APPROVE BASELINE EXCEPTION (Option A)` | `APPROVED` (documented exception) | Accept `PRE_MIGRATION_SHA=eeac58942c7b9fc1ef255f0c669281a1e2a019f1` as pre-migration baseline; waive only the dedicated Pass 11-only commit requirement; document mixed-scope commit `e9ef9ce`; no migration execution authorization | Gate closed; migration still requires separate authorization |
 | ND-02 | Approve `evaluation/source-completeness/` as target for 8 Pass 11 registers, `build_registers.py` and `validate_registers.py` | `APPROVED` | `APPROVED` | Use `evaluation/source-completeness/` for the Pass 11 source-completeness registers and scripts during the future naming migration | No (implementation scope) |
 | ND-03 | Approve `PASS11_SOURCE_COMPLETENESS_CLOSURE.md` → `docs/reviews/source-completeness-closure-2027-01.md` | `APPROVED` | `APPROVED` | Use `docs/reviews/source-completeness-closure-2027-01.md` for the Pass 11 closure report | No (implementation scope) |
 | ND-04 | Flatten 28 skill directories to `skills/ruby/<skill>/` and rename `SKILL_MANIFEST.csv` → `skill_manifest.csv` | `APPROVED` | `APPROVED` | Flatten the 28 skill directories into `skills/ruby/<skill>/` and rename the skill manifest to `skill_manifest.csv` | No (implementation scope) |
@@ -30,56 +31,63 @@
 
 The owner approvals above are approvals of the proposed design choices only. They do not authorize implementing the naming migration, pushing commits, or changing repository certification.
 
-## 2. ND-01 gate details and current evaluation
+## 2. ND-01 gate closure record
 
-`ND-01` is a hard gate. It may move to fully `APPROVED` only when all six conditions are recorded and independently verified:
+`ND-01` is closed as `APPROVED` under the explicit baseline exception granted below. The original dedicated Pass 11-only commit requirement is waived **only** for that requirement; no other gate condition or authorization is waived.
 
-| # | Required condition | Current status | Evidence / reason |
+| # | Required condition | Final status | Evidence / reason |
 |---|---|---|---|
-| 1 | Explicit owner authorization to commit the Pass 11 changes | **PARTIAL** | Owner freeze authorization dated 2027-01-01 is recorded above. However, the previously observed working tree (4 modified tracked files + 11 untracked Pass 11 files) is no longer present as uncommitted work: `git status --short` is clean at `03cb0ee`. |
-| 2 | A dedicated Pass 11 commit whose message/scope contains only Pass 11 source-completeness deliverables and pre-existing Pass 11 documentation/manifest updates | **NOT SATISFIED** | Historical commit `e9ef9ce44d4a7217ed77baeb20a2ecbe26954c73` (empty message, child of `c50e9e4`) contains **15 Pass 11 files and 8 naming-proposal files in the same commit**. `03cb0eefcfba75bff21f1757aacbf05275fe5da2` adds `DECISION_RECORD.md`. There are no uncommitted Pass 11 changes left to stage into a dedicated new commit. |
-| 3 | Resulting Pass 11 commit SHA recorded as `PRE_MIGRATION_SHA` | **NOT SATISFIED** | No valid dedicated Pass 11 commit exists. `03cb0ee` is the governance commit on top of mixed `e9ef9ce`; `c50e9e4` remains the historical discovery baseline. No invalid `PRE_MIGRATION_SHA` is recorded. |
-| 4 | Clean working-tree state at the dedicated Pass 11 commit | **NOT SATISFIED / NOT VERIFIABLE** | Current working tree was clean at `03cb0ee` (`git status --short` empty), but `03cb0ee` is not a dedicated Pass 11 commit and `e9ef9ce`/`03cb0ee` include proposal-package files. |
-| 5 | Baseline verification recorded: `bash scripts/verify.sh`, `python3 evaluation/pass11/validate_pass11.py`, root/report checksums, file counts | **SATISFIED for current HEAD `03cb0ee`** | Pass 11 validator: `PASS: Pass 11 validation succeeded` (8/8 G1 items, 7/7 limitations, 6 inline boundary rows, 8 source rows, 47/47 unique canonical IDs, provenance 9/16/18/4, G2 dispositions 45/1/1, 121 memberships/76 URLs). Full verification: `All checks passed` (18/18 bundle entries, 47 canonical IDs, 77 Markdown links across 132 files, runner safety, no tracked kit reports, 15 Pass 9 tests + 9 Pass 7E4 tests + 23 helper tests, 28 skills, 5 guide pairs, shell syntax). Root `SHA256SUMS` hash `b2227aabd4911cef8bc4c8f2c8dd4fe2f473af1d8aeed5825652762f7fd5a404` (630 entries) and report `SHA256SUMS` hash `5d28572f74d25f224a4502663707c741854455450f0b533d595a63780b9374bb` (219 entries) verified. `git diff --check` clean. Tracked files: 640; tracked directories: 240. |
-| 6 | No naming-proposal references accidentally included in Pass 11 commit unless owner explicitly approves; proposal package remains separate from Pass 11 commit | **NOT SATISFIED** | `e9ef9ce` includes 8 proposal files (`NAMING_STANDARD.md`, `WORK_PACKAGE_INDEX.md`, `REPOSITORY_RENAME_MAP.csv`, `PATH_REFERENCE_INVENTORY.csv`, `HISTORICAL_EVIDENCE_PRESERVATION_PLAN.md`, `REPOSITORY_MIGRATION_PLAN.md`, `ROLLBACK_PLAN.md`, `MIGRATION_ACCEPTANCE_CRITERIA.md`) in the same commit as Pass 11 files. ND-09 approves retaining the proposal package, but it does not retroactively make the mixed historical commit a dedicated Pass 11 commit. |
+| 1 | Explicit owner authorization to commit the Pass 11 changes | **SATISFIED / OWNER AUTHORIZATION RECORDED** | Owner freeze authorization dated 2027-01-01; owner subsequently granted Option A baseline exception. No uncommitted Pass 11 changes exist; Pass 11 changes are already committed. |
+| 2 | A dedicated Pass 11 commit whose message/scope contains only Pass 11 source-completeness deliverables and pre-existing Pass 11 documentation/manifest updates | **WAIVED BY EXPLICIT OWNER DECISION (Option A)** | Historical commit `e9ef9ce44d4a7217ed77baeb20a2ecbe26954c73` contains **15 Pass 11-scope files and 8 naming-proposal files** in the same commit. The owner explicitly waived the dedicated Pass 11-only commit requirement and directed that history not be rewritten. `e9ef9ce` is **not** represented as a dedicated Pass 11 commit. |
+| 3 | Resulting Pass 11 commit SHA recorded as `PRE_MIGRATION_SHA` | **SATISFIED — CORRECTED BASELINE RECORDED** | `PRE_MIGRATION_SHA=eeac58942c7b9fc1ef255f0c669281a1e2a019f1`. This is the current local HEAD identified by the repository audit, not `03cb0ee`; `03cb0ee` is the parent commit and current `origin/main` and omits the latest governance decision record. |
+| 4 | Clean working-tree state at the approved baseline | **SATISFIED** | `git status --short` is empty at `eeac58942c7b9fc1ef255f0c669281a1e2a019f1`; branch `main`; `main...origin/main [ahead 1]`; working tree clean. |
+| 5 | Baseline verification recorded: `bash scripts/verify.sh`, `python3 evaluation/pass11/validate_pass11.py`, root/report checksums, file counts | **SATISFIED** | Pass 11 validator: `PASS: Pass 11 validation succeeded` (8/8 G1 items, 7/7 limitations, 6 inline boundary rows, 8 source rows, 47/47 unique canonical IDs, provenance 9/16/18/4, G2 dispositions 45/1/1, 121 memberships/76 URLs). Full verification: `All checks passed` (18/18 bundle entries, 47 canonical IDs, 77 Markdown links across 132 files, runner safety, no tracked kit reports, 15 Pass 9 tests + 9 Pass 7E4 tests + 23 helper tests, 28 skills, 5 guide pairs, shell syntax). Root `SHA256SUMS` hash `db8a199a9505d995e160ccf399c19dadca1a44403c96c3700c9fd55caf20b523` (639 entries) and report `SHA256SUMS` hash `5d28572f74d25f224a4502663707c741854455450f0b533d595a63780b9374bb` (219 entries) verified. `git diff --check` clean. Tracked files: 640; tracked directories: 240. |
+| 6 | No naming-proposal references accidentally included in Pass 11 commit unless owner explicitly approves; proposal package remains separate from Pass 11 commit | **DOCUMENTED / WAIVED BY EXPLICIT OWNER DECISION (Option A)** | `e9ef9ce` includes 8 proposal files in the same commit as Pass 11 files. The mixed-scope history is documented transparently; the owner explicitly approved the baseline exception and directed no history rewrite. ND-09 approves retaining the proposal package. |
 
-**Current Blocking Deviation:** The repository history already contains `e9ef9ce`, which mixes Pass 11 deliverables with 8 naming-proposal files, and current `HEAD 03cb0ee` adds the decision record. The working tree is clean, so there is no Pass 11 working-tree change to commit. Authorized task constraints prohibit amending/rewriting `e9ef9ce`, deleting or moving the proposal package, or creating a misleading empty "dedicated" commit. Therefore ND-01 cannot be closed in this run and **no `PRE_MIGRATION_SHA` is assigned**. The naming migration remains blocked.
+### 2.1 Owner baseline exception decision — resolved
 
-### 2.1 Required owner decision — ND-01 baseline exception
+**Question:** Should the existing clean HEAD `03cb0eefcfba75bff21f1757aacbf05275fe5da2` be accepted as `PRE_MIGRATION_SHA`, with an explicit waiver of the original requirement for a dedicated Pass 11-only commit, given that the Pass 11 work already exists in the mixed-scope `e9ef9ce` commit?
 
-**Should the existing clean HEAD `03cb0ee` be accepted as `PRE_MIGRATION_SHA`, with an explicit waiver of the original requirement for a dedicated Pass 11-only commit, given that the Pass 11 work already exists in the mixed-scope `e9ef9ce` commit?**
+**Owner decision:** **Option A — `APPROVE BASELINE EXCEPTION`**, with corrected approved baseline:
 
-- **A. `APPROVE BASELINE EXCEPTION`** — accept the current clean HEAD as the pre-migration baseline, document the mixed-scope commit history and waive only the dedicated-commit requirement.
-- **B. `KEEP ND-01 DEFERRED`** — do not waive the dedicated-commit requirement. Preserve the current repository state and wait for a separately approved baseline treatment.
+`PRE_MIGRATION_SHA=eeac58942c7b9fc1ef255f0c669281a1e2a019f1`
 
-**Decision status: PENDING — no option A or B has been selected on the owner's behalf.** ND-01 remains `DEFERRED / BLOCKED` until the owner records one of the options above.
+The owner corrected the proposed baseline from `03cb0ee` to `eeac589` because `03cb0ee` is the parent commit and current `origin/main` and would omit the latest governance decision record. The owner explicitly waived the requirement for a separate Pass 11-only commit because:
 
-Until ND-01 is fully approved with all six conditions satisfied (or the baseline exception is explicitly approved and recorded as `PRE_MIGRATION_SHA`), `Implementation phase` remains **BLOCKED** and no filesystem migration may begin.
+- Pass 11 changes already exist in historical commit `e9ef9ce`.
+- `e9ef9ce` contains 15 Pass 11-scope files and 8 naming-proposal files.
+- Existing commit history must not be rewritten to manufacture a clean separation.
+- Subsequent governance commits record the naming-normalization decisions.
+- The latest local working tree is clean.
+- Pass 11 validation and full repository verification have passed.
+
+The original mixed-scope commit `e9ef9ce` and this explicit exception are documented transparently. `e9ef9ce` is **not** a dedicated Pass 11 commit. Closing ND-01 makes the migration governance-ready; it does **not** authorize migration execution. A separate explicit implementation authorization is required before any rename, move, flatten, delete or modification for the naming migration.
 
 ## 3. Controls to preserve
 
 - **Historical evidence immutability:** Byte-identical moves for the 220-file Pass 7E4 report, 8-file supplemental handoff and 9-file pre-execution snapshot bundle must be verified by pre-move and post-move checksums. New navigation/index documents explain historical paths; they do not rewrite original evidence.
 - **Independent reversibility:** Keep `REPOSITORY_RENAME_MAP.csv`, `PATH_REFERENCE_INVENTORY.csv` and `ROLLBACK_PLAN.md` as migration inputs. Do not delete old-path compatibility information until new paths, references, manifests, runner, tests and CI have all passed verification.
 - **No self-reported completion:** The migration review must independently verify moves, references, historical hashes, manifests, runtime runner, validators, skill checks, sample-kit checks and repository verification before approval.
-- **Approval scope limit:** ND-02–ND-10 approve design choices only. No naming migration, push, PR, merge, release, deployment or certification change is authorized.
+- **Implementation authorization boundary:** ND-01–ND-10 approve design choices and close the governance gate only. No naming migration, push, PR, merge, release, deployment or certification change is authorized.
 
 ## 4. Phase completion criteria
 
-Discovery and design are complete. The naming-normalization phase is complete only when:
+Discovery and design are complete. The naming-normalization implementation phase is complete only when separately authorized and:
 
-1. All `ND` decisions required for implementation are recorded and approved, with `ND-01` fully approved and `PRE_MIGRATION_SHA` recorded.
+1. All `ND` decisions are recorded and approved, with `ND-01` approved under its documented baseline exception and `PRE_MIGRATION_SHA` recorded.
 2. All approved moves and renames in `REPOSITORY_RENAME_MAP.csv` are applied.
 3. Every active reference resolves and all mapped historical bytes remain byte-identical.
 4. Manifests and checksums are regenerated and verified in the required order.
 5. Runtime runner, validators, skill checks, sample-kit checks and repository verification pass.
 6. The final migration review approves the resulting repository state.
-7. Any required commit/push has separate explicit authorization; no push occurs from this design/decision phase.
+7. Any required commit/push has separate explicit authorization; no push occurs from this governance phase.
 
 ## 5. Owner decision log
 
 | Date (UTC) | Decision ID | Owner decision | Owner / authority | Rationale / scope / conditions |
 |---|---|---|---|---|
-| 2027-01-01 | ND-01 | Freeze authorization granted; baseline exception decision PENDING (`DEFERRED / BLOCKED`) | Repository owner — explicit execution authorization prompt | Authorizes inspecting/validating Pass 11 changes and creating a dedicated Pass 11 freeze commit; mark fully APPROVED only after all six gate conditions and `PRE_MIGRATION_SHA`. Blocked by mixed existing commit `e9ef9ce`; no dedicated commit or `PRE_MIGRATION_SHA` produced. Exact Owner Decision A (`APPROVE BASELINE EXCEPTION`) vs B (`KEEP ND-01 DEFERRED`) recorded in Section 2.1 awaits owner answer. |
+| 2027-01-01 | ND-01 | Freeze authorization granted (conditional, initial) | Repository owner — execution authorization prompt | Authorized inspecting/validating Pass 11 changes and creating a dedicated Pass 11 freeze commit; full approval awaited six gate conditions and `PRE_MIGRATION_SHA`. Blocked by mixed existing commit `e9ef9ce`; no dedicated commit was created. |
+| 2027-01-01 | ND-01 | `APPROVED — APPROVE BASELINE EXCEPTION (Option A)` | Repository owner — follow-up decision correcting baseline | Approved `PRE_MIGRATION_SHA=eeac58942c7b9fc1ef255f0c669281a1e2a019f1` (not `03cb0ee`); waives only the dedicated Pass 11-only commit requirement; records mixed-scope `e9ef9ce`; requires no history rewrite; naming migration execution remains unauthorized pending separate authorization. |
 | 2027-01-01 | ND-02 | `APPROVED` | Repository owner — explicit execution authorization prompt | Use `evaluation/source-completeness/` for Pass 11 registers/scripts in future migration. |
 | 2027-01-01 | ND-03 | `APPROVED` | Repository owner — explicit execution authorization prompt | Use `docs/reviews/source-completeness-closure-2027-01.md` for the Pass 11 closure report in future migration. |
 | 2027-01-01 | ND-04 | `APPROVED` | Repository owner — explicit execution authorization prompt | Flatten 28 skill dirs to `skills/ruby/<skill>/` and rename manifest to `skill_manifest.csv` in future migration. |
@@ -93,14 +101,12 @@ Discovery and design are complete. The naming-normalization phase is complete on
 ## 6. Current status statement
 
 - **Design:** complete (`APPROVE WITH FINDINGS`).
-- **Owner decisions:** ND-02–ND-10 `APPROVED`; ND-01 owner freeze authorization granted, but ND-01 remains `DEFERRED / BLOCKED` pending owner baseline-exception decision (Section 2.1, Options A/B).
-- **Pass 11 source files:** already committed in mixed-scope commit `e9ef9ce44d4a7217ed77baeb20a2ecbe26954c73` subject to local audit; no uncommitted Pass 11 working-tree changes remain.
-- **Current observed HEAD:** `03cb0eefcfba75bff21f1757aacbf05275fe5da2` (`main`), clean working tree before this governance-record update.
-- **Dedicated Pass 11 freeze commit:** not demonstrated / not created in this run; `PRE_MIGRATION_SHA` not assigned until owner baseline treatment is established.
-- **Owner decision required:** `APPROVE BASELINE EXCEPTION` (accept `03cb0ee` as `PRE_MIGRATION_SHA`, waive only dedicated-commit requirement) or `KEEP ND-01 DEFERRED` — not selected by agent.
-- **Implementation:** **BLOCKED** — ND-01 hard gate unresolved due pre-existing mixed commit `e9ef9ce` and no remaining uncommitted Pass 11 files.
-- **Governance-record persistence:** This decision-record amendment and its required root checksum update are persisted in a separate local governance-only commit after verification (commit SHA reported in final execution report; this file cannot contain its own commit SHA without another commit).
-- **Filesystem migration:** not started; no files renamed/moved/deleted for naming normalization.
+- **Owner decisions:** ND-01–ND-10 `APPROVED`; ND-01 approved with documented baseline exception (Option A).
+- **Approved baseline:** `PRE_MIGRATION_SHA=eeac58942c7b9fc1ef255f0c669281a1e2a019f1` (`main` local HEAD at audit; parent `03cb0eefcfba75bff21f1757aacbf05275fe5da2` = `origin/main`; branch ahead 1; not pushed).
+- **Pass 11 source files:** already committed in mixed-scope commit `e9ef9ce44d4a7217ed77baeb20a2ecbe26954c73`; original mixed scope documented; dedicated Pass 11-only commit requirement explicitly waived.
+- **Dedicated Pass 11 freeze commit:** not created; waiver recorded. `e9ef9ce` is not represented as dedicated.
+- **Implementation:** **AWAITING SEPARATE AUTHORIZATION** — governance gate closed; no naming migration started; no files renamed, moved, flattened, deleted or modified for naming normalization.
+- **Governance-record persistence:** this decision-record amendment and its required root checksum update are persisted in a separate local governance-only commit after verification (commit SHA reported in final execution report; this file cannot contain its own commit SHA without another commit; not pushed).
 - **Existing repository files:** no Pass 11 or proposal content changed in this governance update except this `DECISION_RECORD.md` and regenerated root `SHA256SUMS`; report `SHA256SUMS` remains byte-identical.
 - **Certification gates:** unchanged — G1/G2 closed within recorded owner-approved limitations, G3 conditional, G4 open; overall certification remains `CONDITIONAL PASS`; 28 skills remain `DRAFT_NOT_TECHNICALLY_CERTIFIED`.
 - **Proposal document note:** The other eight proposal documents were authored during the design phase and retain design-phase wording such as "unresolved decisions" or "pending"; this decision record is the authoritative owner-decision record for ND-01–ND-10 and no material scope contradiction was found.
